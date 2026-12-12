@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilo-12.css">
+  <link rel="stylesheet" href="estilo-13.css">
   <script type="module" src="alta.js?v=9"></script>
   <script src="funciones.js?v=2" defer></script>
 </head>
@@ -158,6 +158,7 @@
           <div class="campo">
             <label class="marcar"><input type="checkbox" name="acepto" required><span>He leído la <a href="privacidad.html">política de privacidad</a>.</span></label>
             <p class="fallo" hidden></p>
+            <p class="ayuda">Usamos tus datos solo para preparar tu demo y darte acceso. Puedes pedir verlos o borrarlos cuando quieras.</p>
           </div>
           <button class="boton" type="submit">Pedir la demo</button>
           <p class="fallo aviso-fallo" role="alert" hidden></p>
@@ -187,9 +188,38 @@
     </section>
   </main>
 
-  <footer class="pie ancho">
-    <p><b>AutonomoPlus</b></p>
-    <p><a href="privacidad.html">Privacidad</a> <a href="aviso-legal.html">Aviso legal</a></p>
+  <footer class="pie">
+    <div class="ancho pie-dentro">
+      <div class="pie-marca">
+        <a class="marca" href="./"><img src="icono.png" alt="" width="36" height="36">AutonomoPlus</a>
+        <p>Tu web y tus cuentas en el móvil, para autónomos de oficio.</p>
+      </div>
+      <nav aria-labelledby="pie-web">
+        <h2 id="pie-web">La web</h2>
+        <ul>
+          <li><a href="./#como-funciona">Cómo funciona</a></li>
+          <li><a href="./#demo">Pedir una demo</a></li>
+          <li><a href="./#descargar">Descargar la app</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="pie-legal">
+        <h2 id="pie-legal">Legal</h2>
+        <ul>
+          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="mailto:alonsocamenforte@gmail.com">alonsocamenforte@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ancho pie-final">
+      <p>© 2026 AutonomoPlus</p>
+    </div>
   </footer>
 </body>
 </html>
