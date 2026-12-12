@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilo-9.css">
+  <link rel="stylesheet" href="estilo-10.css">
   <script type="module" src="alta.js?v=9"></script>
   <script src="funciones.js?v=2" defer></script>
 </head>
@@ -25,10 +25,8 @@
   </header>
 
   <main>
-    <section class="seccion portada-seccion" aria-labelledby="t-portada">
-      <div class="ancho portada">
+    <section class="portada ancho" aria-labelledby="t-portada">
       <div>
-        <p class="para-quien">Para autónomos de oficio: electricistas, fontaneros, peluquerías, estética, reformas…</p>
         <h1 id="t-portada">Tú trabajas. El papeleo cabe en tu móvil.</h1>
         <p class="entrada">Te hacemos una web con tu nombre y te damos una app muy fácil de usar. Ahí te llegan los clientes, guardas las facturas con una foto y ves cuánto te queda de verdad cada mes.</p>
         <div class="acciones">
@@ -37,18 +35,12 @@
         </div>
       </div>
 
-      <figure class="portada-movil" aria-label="La pantalla de Inicio de la app">
-        <div class="telefono"><img src="capturas/app-inicio.jpg" alt="Inicio de la app: este mes te quedan limpios 1.424 euros y hay tres clientes esperando respuesta." width="540" height="1200"></div>
-      </figure>
-      </div>
+      <div class="telefono"><img src="capturas/app-inicio.jpg" alt="Inicio de la app: este mes te quedan limpios 1.424 euros y hay tres clientes esperando respuesta." width="540" height="1200"></div>
     </section>
 
-    <section class="seccion funciones" id="como-funciona" aria-labelledby="t-funciones">
+    <section class="funciones" id="como-funciona" aria-labelledby="t-funciones">
       <div class="ancho">
-        <div class="cabeza-seccion">
-          <h2 id="t-funciones">Todo lo que puedes hacer</h2>
-          <p class="nota">Toca cada una para ver su pantalla.</p>
-        </div>
+        <h2 id="t-funciones">Todo lo que puedes hacer</h2>
         <div class="funciones-cuerpo">
         <ol class="funciones-lista">
           <li class="activa">
@@ -110,13 +102,11 @@
       </div>
     </section>
 
-    <section class="seccion demo" id="demo" aria-labelledby="t-demo">
+    <section class="demo" id="demo" aria-labelledby="t-demo">
       <div class="ancho demo-dentro">
         <div>
-          <div class="cabeza-seccion">
-            <h2 id="t-demo">Pide una demo</h2>
-            <p class="nota">Pruébala con tu propio negocio.</p>
-          </div>
+          <h2 id="t-demo">Pide una demo</h2>
+          <p class="nota">Pruébala con tu propio negocio.</p>
           <ol class="pasos">
             <li><h3>Rellena el formulario</h3><p>Con tus datos y una contraseña. Te lleva un minuto.</p></li>
             <li><h3>Te damos acceso</h3><p>Revisamos tu solicitud y te avisamos.</p></li>
@@ -180,13 +170,11 @@
       </div>
     </section>
 
-    <section class="seccion descargar" id="descargar" aria-labelledby="t-descargar">
+    <section class="descargar" id="descargar" aria-labelledby="t-descargar">
       <div class="ancho">
-        <div class="cabeza-seccion">
-          <h2 id="t-descargar">Descarga la app</h2>
-          <p class="nota">Ábrela desde el móvil. De momento, solo para Android. Si el móvil pregunta, permite instalar apps desde el navegador.</p>
-          <a class="boton" data-descarga href="#">Descargar para Android</a>
-        </div>
+        <h2 id="t-descargar">Descarga la app</h2>
+        <p class="nota">Ábrela desde el móvil. De momento, solo para Android. Si el móvil pregunta, permite instalar apps desde el navegador.</p>
+        <a class="boton" data-descarga href="#">Descargar para Android</a>
       </div>
     </section>
   </main>
