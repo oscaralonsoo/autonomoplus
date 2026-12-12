@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panel de control | AutonomoPlus</title>
+  <meta name="theme-color" content="#174a7c">
+  <link rel="icon" href="icono.png" type="image/png">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body class="panel">
+  <header class="cabecera ancho">
+    <a class="marca" href="./"><img src="icono.png" alt="" width="36" height="36">AutonomoPlus</a>
+    <nav aria-label="Panel">
+      <span id="quien" class="quien" hidden></span>
+      <button type="button" class="boton suave pequeno" id="salir" hidden>Salir</button>
+    </nav>
+  </header>
+
+  <main class="ancho">
+    <section id="entrar" class="entrar" aria-labelledby="t-entrar">
+      <h1 id="t-entrar">Panel de control</h1>
+      <p class="nota">Solo para administración.</p>
+      <form id="form-entrar" class="formulario" novalidate>
+        <div class="campo">
+          <label for="correo">Correo</label>
+          <input id="correo" name="correo" type="email" autocomplete="username" required>
+        </div>
+        <div class="campo">
+          <label for="clave">Contraseña</label>
+          <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="boton" type="submit">Entrar</button>
+        <p class="fallo aviso-fallo" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="lista" aria-labelledby="t-lista" hidden>
+      <div class="lista-cabeza">
+        <h1 id="t-lista">Solicitudes de demo</h1>
+        <button type="button" class="boton suave pequeno" id="recargar">Actualizar</button>
+      </div>
+      <div class="filtros" role="tablist" aria-label="Qué solicitudes ver">
+        <button type="button" role="tab" data-filtro="pendiente" aria-selected="true">Por revisar <span></span></button>
+        <button type="button" role="tab" data-filtro="aprobada" aria-selected="false">Con acceso <span></span></button>
+        <button type="button" role="tab" data-filtro="rechazada" aria-selected="false">Sin acceso <span></span></button>
+      </div>
+      <p class="fallo aviso-fallo" id="fallo-lista" role="alert" hidden></p>
+      <ul id="cuentas" class="cuentas" aria-live="polite"></ul>
+    </section>
+  </main>
+</body>
+</html>

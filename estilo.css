@@ -1,0 +1,211 @@
+/* AutonomoPlus. El mismo estilo que la app: azul tranquilo, mucho blanco y
+   letra Figtree. Lo único llamativo es el móvil dibujado de la portada. */
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('fuentes/figtree.ttf') format('truetype');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  --azul: #174a7c;
+  --azul-oscuro: #123e69;
+  --azul-claro: #dce8f4;
+  --tocable: #eaf1f8;
+  --texto: #14263a;
+  --texto-suave: #435262;
+  --linea: #d3dce5;
+  --borde: #6b7c8e;
+  --amarillo: #ffc83d;
+  --verde: #17703c;
+  --rojo: #b3261e;
+  --ancho: 70rem;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--texto);
+  font: 400 1.0625rem/1.6 'Figtree', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; line-height: 1.12; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); font-weight: 800; }
+h2 { font-size: clamp(2rem, 4vw, 2.875rem); font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--azul); text-underline-offset: 0.2em; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
+
+.ancho { width: min(100% - 2.5rem, var(--ancho)); margin-inline: auto; }
+.saltar { position: absolute; left: 1rem; top: -4rem; padding: 0.75rem 1rem; background: var(--azul); color: #fff; z-index: 10; }
+.saltar:focus { top: 1rem; }
+.nota { color: var(--texto-suave); margin-top: 0.75rem; }
+
+/* --- Cabecera --- */
+
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; }
+.marca { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; color: var(--texto); text-decoration: none; }
+.marca img { border-radius: 9px; }
+.cabecera nav { display: flex; align-items: center; gap: 0.5rem 1.5rem; flex-wrap: wrap; justify-content: flex-end; }
+.cabecera nav a:not(.boton) { color: var(--texto); font-weight: 600; text-decoration: none; }
+.cabecera nav a:not(.boton):hover { text-decoration: underline; }
+@media (max-width: 44rem) {
+  .cabecera nav a:not(.boton) { display: none; }
+}
+
+/* --- Botones --- */
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.25rem; padding: 0.75rem 1.5rem; border: 0; border-radius: 0.9rem;
+  background: var(--azul); color: #fff; font: 700 1.0625rem/1.2 'Figtree', sans-serif;
+  text-decoration: none; cursor: pointer;
+}
+.boton:hover { background: var(--azul-oscuro); }
+.boton:disabled { background: var(--linea); color: var(--texto-suave); cursor: not-allowed; }
+.boton.suave { background: var(--tocable); color: var(--azul); }
+.boton.suave:hover { background: var(--azul-claro); }
+.boton.pequeno { min-height: 2.75rem; padding: 0.5rem 1.1rem; font-size: 1rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* --- Portada: el móvil dibujado --- */
+
+.portada { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding: 3rem 0 5rem; }
+.portada h1 { max-width: 14ch; }
+.entrada { margin-top: 1.5rem; font-size: 1.1875rem; max-width: 34rem; color: var(--texto-suave); }
+
+.movil {
+  justify-self: center; width: min(100%, 19rem); aspect-ratio: 9 / 18.5; padding: 0.7rem;
+  border-radius: 2.6rem; background: var(--texto); box-shadow: 0 30px 60px -30px rgb(20 38 58 / 0.55);
+  transform: rotate(3deg);
+}
+.pantalla { height: 100%; border-radius: 2rem; background: #fff; padding: 1.6rem 1rem 0; display: flex; flex-direction: column; gap: 0.7rem; overflow: hidden; }
+.hola { font-size: 1.25rem; font-weight: 800; }
+.tarjeta { background: var(--azul); color: #fff; border-radius: 1.1rem; padding: 1rem; display: grid; gap: 0.25rem; }
+.tarjeta small { font-size: 0.8rem; opacity: 0.9; }
+.tarjeta b { font-size: 2rem; letter-spacing: -0.02em; }
+.barra { display: flex; gap: 3px; height: 0.6rem; margin-top: 0.4rem; }
+.barra i { flex: 0 0 var(--a); border-radius: 99px; background: #fff; }
+.barra i:nth-child(1) { background: #f2b8b4; }
+.barra i:nth-child(2) { background: #86a9cc; }
+.barra i:nth-child(3) { flex: 1; background: var(--amarillo); }
+.leyenda { display: flex; justify-content: space-between; font-size: 0.7rem; }
+.leyenda em { font-style: normal; opacity: 0.9; }
+.aviso-app { border-radius: 0.9rem; padding: 0.7rem 0.85rem; background: #fff1cc; display: grid; font-size: 0.85rem; }
+.aviso-app b { font-size: 0.9rem; }
+.aviso-app span { color: var(--texto-suave); }
+.pestanas { margin-top: auto; display: flex; justify-content: space-around; padding: 0.9rem 0 1.1rem; border-top: 1px solid var(--linea); }
+.pestanas i { width: 1.4rem; height: 1.4rem; border-radius: 0.4rem; background: var(--linea); }
+.pestanas i.si { background: var(--azul); }
+
+@media (max-width: 52rem) {
+  .portada { grid-template-columns: 1fr; padding-top: 1.5rem; }
+  .movil { width: min(100%, 16rem); }
+}
+
+/* --- Qué incluye --- */
+
+.incluye { background: var(--tocable); padding: 5rem 0; }
+.tres { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; }
+.tres li { background: #fff; border-radius: 1.25rem; padding: 1.75rem; }
+.tres svg { width: 2.75rem; height: 2.75rem; padding: 0.55rem; border-radius: 0.8rem; background: var(--azul-claro); fill: none; stroke: var(--azul); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tres h3 { margin-top: 1.1rem; }
+.tres p { margin-top: 0.5rem; color: var(--texto-suave); }
+
+/* --- Cómo empezar: es un orden de verdad, por eso va numerado --- */
+
+.como { padding: 5rem 0; }
+.pasos { list-style: none; counter-reset: paso; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; color: var(--texto-suave); }
+.pasos li::before {
+  content: counter(paso); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--azul); color: #fff; font-weight: 800;
+}
+.pasos b { display: block; color: var(--texto); font-size: 1.125rem; }
+
+/* --- Pedir una demo --- */
+
+.demo { background: var(--azul); color: #fff; padding: 5rem 0; }
+.demo .nota { color: #d6e3f1; max-width: 26rem; }
+.demo-dentro { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+@media (max-width: 52rem) { .demo-dentro { grid-template-columns: 1fr; gap: 2rem; } }
+.demo .formulario, .hecho { background: #fff; color: var(--texto); border-radius: 1.5rem; padding: 2rem; }
+.demo :focus-visible { outline-color: var(--amarillo); }
+.demo .formulario :focus-visible, .hecho :focus-visible { outline-color: var(--azul); }
+
+.formulario { display: grid; gap: 1.1rem; }
+.campo { display: grid; gap: 0.35rem; }
+.campo label { font-weight: 700; }
+.campo input, .campo select {
+  width: 100%; min-height: 3.25rem; font: inherit; padding: 0.7rem 0.95rem; border-radius: 0.8rem;
+  border: 1.5px solid var(--borde); background: #fff; color: var(--texto);
+}
+.campo [aria-invalid='true'] { border-color: var(--rojo); border-width: 2px; }
+.ayuda { font-size: 0.95rem; color: var(--texto-suave); }
+.marcar { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 500 !important; }
+.marcar input { width: 1.4rem; height: 1.4rem; min-height: 0; margin: 0.15rem 0 0; accent-color: var(--azul); flex: none; }
+.fallo { color: var(--rojo); font-weight: 700; }
+.formulario .boton { justify-self: start; margin-top: 0.25rem; }
+.hecho { display: grid; gap: 0.75rem; justify-items: start; }
+.hecho h3 { font-size: 1.75rem; color: var(--verde); }
+
+/* --- Descargar --- */
+
+.descargar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; padding: 5rem 0; }
+.descargar .boton { margin-top: 1.5rem; }
+.instalar { margin: 1rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.6rem; color: var(--texto-suave); }
+@media (max-width: 52rem) { .descargar { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* --- Pie y páginas legales --- */
+
+.pie { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 2rem 0 3rem; border-top: 1px solid var(--linea); color: var(--texto-suave); }
+.pie a { margin-left: 1.25rem; }
+.legal-pagina { max-width: 40rem; padding: 2rem 0 5rem; }
+.legal-pagina h1 { margin-bottom: 1rem; }
+.legal-pagina h2 { font-size: 1.375rem; margin: 2rem 0 0.5rem; }
+mark { background: #fff1cc; padding: 0 0.2em; }
+
+/* --- Panel de control --- */
+
+.panel main { padding-bottom: 5rem; }
+.quien { color: var(--texto-suave); font-size: 0.95rem; }
+.entrar { max-width: 28rem; padding-top: 2rem; }
+.entrar .formulario { margin-top: 2rem; }
+.lista-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1.5rem; }
+.lista-cabeza h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+.filtros { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 2rem 0 1rem; }
+.filtros button {
+  min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: 99px; border: 1.5px solid var(--linea);
+  background: #fff; color: var(--texto); font: 700 1rem 'Figtree', sans-serif; cursor: pointer;
+}
+.filtros button span { display: inline-block; min-width: 1.5rem; margin-left: 0.3rem; padding: 0 0.4rem; border-radius: 99px; background: var(--tocable); }
+.filtros [aria-selected='true'] { background: var(--azul); border-color: var(--azul); color: #fff; }
+.filtros [aria-selected='true'] span { background: rgb(255 255 255 / 0.2); }
+.cuentas { list-style: none; margin: 0; padding: 0; }
+.cuentas li {
+  display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: center;
+  padding: 1.25rem 0; border-top: 1px solid var(--linea);
+}
+.cuentas li:last-child { border-bottom: 1px solid var(--linea); }
+.cuentas li.vacio { display: block; color: var(--texto-suave); }
+.quien-es { display: grid; gap: 0.15rem; }
+.quien-es b { font-size: 1.125rem; }
+.quien-es small { color: var(--texto-suave); }
+.contacto a { margin-right: 1rem; }
+.botones { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
+.tuya { color: var(--texto-suave); font-weight: 600; }
+@media (max-width: 40rem) {
+  .cuentas li { grid-template-columns: 1fr; }
+  .botones { justify-content: flex-start; }
+}

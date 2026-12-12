@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutonomoPlus: tu web y tus cuentas, sin saber de informática</title>
+  <meta name="description" content="Para autónomos. Te hacemos una web a tu medida y te damos una app sencilla para tus facturas, tus clientes y tus citas. Pide una demo.">
+  <meta name="theme-color" content="#174a7c">
+  <link rel="icon" href="icono.png" type="image/png">
+  <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="alta.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#demo">Ir a pedir una demo</a>
+
+  <header class="cabecera ancho">
+    <a class="marca" href="./"><img src="icono.png" alt="" width="36" height="36">AutonomoPlus</a>
+    <nav aria-label="Principal">
+      <a href="#incluye">Qué incluye</a>
+      <a href="#descargar">Descargar la app</a>
+      <a class="boton pequeno" href="#demo">Pedir una demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portada ancho" aria-labelledby="t-portada">
+      <div>
+        <h1 id="t-portada">Tu web y tus cuentas, sin saber de informática.</h1>
+        <p class="entrada">Para autónomos. Te hacemos una web a tu medida y te damos una app muy sencilla para tus facturas, tus clientes y tus citas. Tú solo trabajas.</p>
+        <div class="acciones">
+          <a class="boton" href="#demo">Pedir una demo</a>
+          <a class="boton suave" href="#descargar">Descargar la app</a>
+        </div>
+      </div>
+
+      <!-- Cómo se ve la app: la pantalla de Inicio, dibujada. -->
+      <div class="movil" aria-hidden="true">
+        <div class="pantalla">
+          <p class="hola">Hola, Marta</p>
+          <div class="tarjeta">
+            <small>Te queda limpio este mes</small>
+            <b>1.424 €</b>
+            <span class="barra"><i style="--a:38%"></i><i style="--a:17%"></i><i style="--a:45%"></i></span>
+            <span class="leyenda"><em>Gastos</em><em>Impuestos</em><em>Para ti</em></span>
+          </div>
+          <div class="aviso-app"><b>Lucía pide cita</b><span>Viernes, 10:30</span></div>
+          <div class="aviso-app"><b>Javier pide presupuesto</b><span>Cambiar un enchufe</span></div>
+          <div class="pestanas"><i class="si"></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="incluye" id="incluye" aria-labelledby="t-incluye">
+      <div class="ancho">
+        <h2 id="t-incluye">Qué incluye</h2>
+        <ul class="tres">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01"/></svg>
+            <h3>Tu propia web</h3>
+            <p>Hecha para tu oficio. Tus clientes te piden cita o presupuesto desde ella y te llega a la app.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+            <h3>Facturas con una foto</h3>
+            <p>Haces una foto al tique y la app lee el importe y el IVA. Tú solo miras que esté bien.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            <h3>Sabes lo que te queda</h3>
+            <p>Cada mes ves lo que has cobrado, lo que has gastado y lo que apartar para impuestos.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="como ancho" aria-labelledby="t-como">
+      <h2 id="t-como">Cómo empezar</h2>
+      <ol class="pasos">
+        <li><p><b>Pide una demo</b> con tus datos y una contraseña. Tarda un minuto.</p></li>
+        <li><p><b>Revisamos tu solicitud</b> y te damos acceso.</p></li>
+        <li><p><b>Descarga la app</b> y entra con el correo y la contraseña que elegiste.</p></li>
+      </ol>
+    </section>
+
+    <section class="demo" id="demo" aria-labelledby="t-demo">
+      <div class="ancho demo-dentro">
+        <div>
+          <h2 id="t-demo">Pide una demo</h2>
+          <p class="nota">Revisamos cada solicitud a mano. Cuando te demos acceso, entrarás en la app con el correo y la contraseña que pongas aquí.</p>
+        </div>
+        <form id="form-demo" class="formulario" novalidate>
+          <div class="campo">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" name="nombre" autocomplete="name" maxlength="80" required>
+            <p class="fallo" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="negocio">Nombre de tu negocio</label>
+            <input id="negocio" name="negocio" autocomplete="organization" maxlength="80" required>
+            <p class="ayuda">Si no tiene, pon tu nombre.</p>
+            <p class="fallo" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="oficio">A qué te dedicas</label>
+            <select id="oficio" name="oficio" required>
+              <option value="">Elige uno</option>
+              <option value="electricista">Electricista</option>
+              <option value="fontaneria">Fontanería</option>
+              <option value="reformas">Reformas</option>
+              <option value="peluqueria">Peluquería</option>
+              <option value="estetica">Estética</option>
+              <option value="otro">Otro oficio</option>
+            </select>
+            <p class="fallo" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="telefono">Tu móvil</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20" required>
+            <p class="ayuda">Para poder contactarte.</p>
+            <p class="fallo" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="correo">Tu correo</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" maxlength="120" required>
+            <p class="fallo" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="clave">Elige una contraseña</label>
+            <input id="clave" name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="100" required>
+            <p class="ayuda">Al menos 8 caracteres. Con ella entrarás en la app.</p>
+            <p class="fallo" hidden></p>
+          </div>
+          <div class="campo">
+            <label class="marcar"><input type="checkbox" name="acepto" required> He leído la <a href="privacidad.html">política de privacidad</a>.</label>
+            <p class="fallo" hidden></p>
+          </div>
+          <button class="boton" type="submit">Pedir la demo</button>
+          <p class="fallo aviso-fallo" role="alert" hidden></p>
+        </form>
+        <div id="hecho" class="hecho" tabindex="-1" hidden>
+          <h3>Solicitud recibida</h3>
+          <p id="hecho-texto">La revisaremos pronto. Mientras tanto, ya puedes descargar la app: podrás entrar en cuanto te demos acceso.</p>
+          <a class="boton" href="#descargar">Descargar la app</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="descargar ancho" id="descargar" aria-labelledby="t-descargar">
+      <div>
+        <h2 id="t-descargar">Descarga la app</h2>
+        <p class="nota">De momento, solo para móviles Android.</p>
+        <a class="boton" data-descarga href="#">Descargar para Android</a>
+      </div>
+      <div>
+        <h3>Para instalarla</h3>
+        <ol class="instalar">
+          <li>Abre este enlace desde el móvil y toca <b>Descargar para Android</b>.</li>
+          <li>Abre el archivo descargado. Si el móvil pregunta, permite instalar apps desde el navegador.</li>
+          <li>Abre la app y entra con tu correo y tu contraseña.</li>
+        </ol>
+        <p class="nota">Podrás entrar cuando te hayamos dado acceso.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie ancho">
+    <p><b>AutonomoPlus</b></p>
+    <p><a href="privacidad.html">Privacidad</a> <a href="aviso-legal.html">Aviso legal</a></p>
+  </footer>
+</body>
+</html>
