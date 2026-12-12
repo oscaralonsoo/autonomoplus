@@ -1,6 +1,6 @@
 // Cuentas y solicitudes de demo, guardadas en Firebase.
 // Sin librerías: se habla directamente con Firebase Authentication y Firestore.
-import { config } from './config.js';
+import { config } from './config.js?v=7';
 
 const raiz = `projects/${config.proyecto}/databases/(default)/documents`;
 
@@ -163,4 +163,103 @@ export async function darmeAcceso(sesion) {
     // 409: ya la tenía.
     if (e.estado !== 409) throw e;
   }
+}
+
+// --- Webs: cada una es un negocio, con su dueño ---
+
+const aValorTodo = (v) => {
+  if (Array.isArray(v)) return { arrayValue: { values: v.map(aValorTodo) } };
+  if (v !== null && typeof v === 'object') return { mapValue: { fields: aCamposTodo(v) } };
+  if (typeof v === 'boolean') return { booleanValue: v };
+  if (typeof v === 'number') return { integerValue: String(v) };
+  return { stringValue: v };
+};
+const aCamposTodo = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, aValorTodo(v)]));
+const negocioDoc = (id) => `${raiz}/negocios/${id}`;
+
+/** Todas las webs, con su dirección. */
+export async function listarWebs(sesion) {
+  const token = await pase(sesion);
+  const r = await pedir(`${config.firestore}/v1/${raiz}:runQuery?key=${config.clave}`, {
+    token, cuerpo: { structuredQuery: { from: [{ collectionId: 'negocios' }], limit: 500 } },
+  });
+  const webs = r.filter((x) => x.document).map((x) => deDocumento(x.document));
+  await Promise.all(webs.map(async (w) => {
+    try {
+      const d = await pedir(`${config.firestore}/v1/${negocioDoc(w.id)}/publico/web?key=${config.clave}&mask.fieldPaths=enlace`, { metodo: 'GET', token });
+      w.enlace = d.fields?.enlace?.stringValue ?? '';
+    } catch {
+      w.enlace = '';
+    }
+  }));
+  return webs.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+}
+
+/**
+ * Lee una web ya publicada: a qué negocio escribe (su config.js) y qué se puede
+ * cambiar desde la app (su negocio.js). Si trae calculadoras, hace presupuestos.
+ */
+export async function leerWeb(direccion) {
+  let url;
+  try {
+    url = new URL(direccion.trim());
+  } catch {
+    throw new ErrorCuenta('Esa dirección no parece correcta. Cópiala entera, con https://');
+  }
+  if (!config.webs.includes(url.origin)) {
+    throw new ErrorCuenta(`Solo se pueden añadir webs publicadas en ${config.webs.join(' o ')}.`);
+  }
+  if (!url.pathname.endsWith('/')) url.pathname = url.pathname.replace(/\/[^/]*\.html?$/, '') + '/';
+  let web, negocio, ficha;
+  try {
+    [{ config: web }, negocio, ficha] = await Promise.all(['config.js', 'negocio.js', 'ficha.js'].map((f) => import(new URL(f, url).href)));
+  } catch {
+    throw new ErrorCuenta('No se ha podido leer esa web. Comprueba que está publicada y que es una web de AutonomoPlus.');
+  }
+  if (!web?.negocio || !negocio.apartados || !ficha.documentoInicial) {
+    throw new ErrorCuenta('Esa web no es de AutonomoPlus, o le falta su config.js.');
+  }
+  if (!/^[a-z0-9-]{1,60}$/.test(web.negocio)) throw new ErrorCuenta('El nombre de negocio de su config.js solo puede llevar minúsculas, números y guiones.');
+  const calculadora = await fetch(new URL('calculadoras.js', url), { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
+  return { id: web.negocio, enlace: url.href, calculadora, documento: ficha.documentoInicial(negocio.apartados) };
+}
+
+/** Da de alta una web leída con leerWeb y se la asigna a una cuenta. */
+export async function altaWeb(sesion, web, nombre, dueno) {
+  try {
+    await escribir(sesion, [
+      {
+        update: { name: negocioDoc(web.id), fields: aCamposTodo({ nombre, calculadora: web.calculadora, idDueno: dueno.idUsuario, correoDueno: dueno.correo }) },
+        currentDocument: { exists: false },
+      },
+      {
+        // La dirección solo se guarda si es segura (https): la app la abre.
+        update: { name: `${negocioDoc(web.id)}/publico/web`, fields: aCamposTodo({ ...web.documento, ...(web.enlace.startsWith('https://') && { enlace: web.enlace }) }) },
+        currentDocument: { exists: false },
+      },
+    ]);
+  } catch (e) {
+    if (e.estado === 409 || e.codigo === 'ALREADY_EXISTS') throw new ErrorCuenta('Esa web ya está dada de alta. Búscala en la lista para cambiar de quién es.');
+    if (e.codigo === 'PERMISSION_DENIED') throw new ErrorCuenta('Firebase no ha dejado guardar la web. Comprueba que tu cuenta es la de administración.');
+    throw e;
+  }
+}
+
+/**
+ * Pasa una web a otra cuenta. Los móviles del dueño anterior dejan de recibir
+ * sus avisos.
+ */
+export async function asignarWeb(sesion, id, dueno) {
+  const r = await pedir(`${config.firestore}/v1/${raiz}:runQuery?key=${config.clave}`, {
+    token: await pase(sesion),
+    cuerpo: { structuredQuery: { from: [{ collectionId: 'moviles' }], where: { fieldFilter: { field: { fieldPath: 'negocio' }, op: 'EQUAL', value: { stringValue: id } } }, limit: 100 } },
+  });
+  await escribir(sesion, [
+    {
+      update: { name: negocioDoc(id), fields: aCamposTodo({ idDueno: dueno.idUsuario, correoDueno: dueno.correo }) },
+      updateMask: { fieldPaths: ['idDueno', 'correoDueno'] },
+      currentDocument: { exists: true },
+    },
+    ...r.filter((x) => x.document).map((x) => ({ delete: x.document.name })),
+  ]);
 }

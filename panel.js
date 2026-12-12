@@ -1,5 +1,6 @@
-// El panel de control: quien administra ve las solicitudes y da o quita acceso a la app.
-import { ErrorCuenta, cambiarEstado, darmeAcceso, entrar, listarCuentas } from './cuenta.js';
+// El panel de control: quien administra ve las solicitudes, da o quita acceso a la app
+// y decide de quién es cada web.
+import { ErrorCuenta, altaWeb, asignarWeb, cambiarEstado, darmeAcceso, entrar, leerWeb, listarCuentas, listarWebs } from './cuenta.js?v=7';
 
 const $ = (s) => document.querySelector(s);
 const GUARDADA = 'autonomoplus-panel';
@@ -8,6 +9,7 @@ const fecha = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', 
 
 let sesion = JSON.parse(sessionStorage.getItem(GUARDADA) ?? 'null');
 let cuentas = [];
+let webs = [];
 let filtro = 'pendiente';
 
 function crear(etiqueta, atributos = {}, ...hijos) {
@@ -22,6 +24,7 @@ function crear(etiqueta, atributos = {}, ...hijos) {
 function verLista(si) {
   $('#entrar').hidden = si;
   $('#lista').hidden = !si;
+  $('#webs').hidden = !si;
   $('#salir').hidden = !si;
   $('#quien').hidden = !si;
   $('#quien').textContent = si ? sesion.correo : '';
@@ -31,6 +34,7 @@ function salir() {
   sesion = null;
   sessionStorage.removeItem(GUARDADA);
   cuentas = [];
+  webs = [];
   verLista(false);
   $('#correo').focus();
 }
@@ -42,6 +46,7 @@ async function cargar() {
     cuentas = await listarCuentas(sesion);
     sessionStorage.setItem(GUARDADA, JSON.stringify(sesion));
     pintar();
+    await cargarWebs();
   } catch (e) {
     if (e.estado === 403) {
       salir();
@@ -101,6 +106,7 @@ async function cambiar(c, nuevo, boton) {
     await cambiarEstado(sesion, c.id, nuevo);
     c.estado = nuevo;
     pintar();
+    pintarWebs();
   } catch (e) {
     const fallo = $('#fallo-lista');
     fallo.textContent = e instanceof ErrorCuenta ? e.message : 'No se ha podido cambiar. Prueba otra vez.';
@@ -141,3 +147,104 @@ if (sesion) {
   verLista(true);
   cargar();
 }
+
+// --- Webs ---
+
+const conAcceso = () => cuentas.filter((c) => c.estado === 'aprobada' && c.idUsuario);
+const nombreDe = (c) => (c.id === sesion.correo ? 'Tú (sin asignar a nadie)' : `${c.nombre}, ${c.nombreNegocio} (${c.correo})`);
+
+/** Las cuentas con acceso, para elegir de quién es una web. Una web por cuenta. */
+function opciones(select, actual = '') {
+  const tienen = new Set(webs.map((w) => w.idDueno));
+  const lista = conAcceso().sort((a, b) => (a.id === sesion.correo) - (b.id === sesion.correo) || a.nombre.localeCompare(b.nombre, 'es'));
+  select.replaceChildren(
+    crear('option', { value: '' }, 'Elige una cuenta'),
+    ...lista.map((c) => {
+      const ocupada = tienen.has(c.idUsuario) && c.idUsuario !== actual && c.id !== sesion.correo;
+      return crear('option', { value: c.correo, disabled: ocupada }, nombreDe(c) + (ocupada ? ' · ya tiene una web' : ''));
+    }),
+  );
+  const suya = lista.find((c) => c.idUsuario === actual);
+  select.value = suya ? suya.correo : '';
+  return suya;
+}
+
+async function cargarWebs() {
+  const fallo = $('#fallo-webs');
+  fallo.hidden = true;
+  try {
+    webs = await listarWebs(sesion);
+  } catch (e) {
+    fallo.textContent = e instanceof ErrorCuenta ? e.message : 'No se han podido cargar las webs.';
+    fallo.hidden = false;
+  }
+  pintarWebs();
+}
+
+function pintarWebs() {
+  opciones($('#dueno-web'));
+  const filas = webs.map((w) => {
+    const select = crear('select', { 'aria-label': `De quién es ${w.nombre}` });
+    const suya = opciones(select, w.idDueno);
+    // Si su dueño ya no tiene acceso, se ve igualmente quién es.
+    if (!suya && w.correoDueno) select.options[0].textContent = `${w.correoDueno} (sin acceso)`;
+    const antes = select.value;
+    const boton = crear('button', { type: 'button', className: 'boton pequeno' }, 'Cambiar');
+    boton.disabled = true;
+    select.addEventListener('change', () => { boton.disabled = !select.value || select.value === antes; });
+    boton.addEventListener('click', () => pasar(w, select, boton));
+    const tuya = w.idDueno === sesion.uid;
+    return crear('li', {},
+      crear('div', { className: 'quien-es' },
+        crear('b', {}, w.nombre),
+        w.enlace ? crear('a', { href: w.enlace, target: '_blank', rel: 'noopener' }, w.enlace.replace(/^https:\/\//, '')) : crear('span', {}, 'Sin dirección'),
+        crear('small', {}, tuya ? 'Sin asignar: ahora es tuya' : `De ${w.correoDueno}`)),
+      crear('div', { className: 'botones' }, select, boton));
+  });
+  $('#lista-webs').replaceChildren(...(filas.length ? filas : [crear('li', { className: 'vacio' }, 'Todavía no hay webs.')]));
+}
+
+async function pasar(w, select, boton) {
+  const dueno = cuentas.find((c) => c.correo === select.value);
+  if (!dueno || !confirm(`${w.nombre} pasará a ser de ${dueno.nombre}. Lo que llegue desde la web le llegará a su app. ¿Seguir?`)) return;
+  boton.disabled = select.disabled = true;
+  try {
+    await asignarWeb(sesion, w.id, dueno);
+    Object.assign(w, { idDueno: dueno.idUsuario, correoDueno: dueno.correo });
+  } catch (e) {
+    const fallo = $('#fallo-webs');
+    fallo.textContent = e instanceof ErrorCuenta ? e.message : 'No se ha podido cambiar. Prueba otra vez.';
+    fallo.hidden = false;
+  }
+  pintarWebs();
+}
+
+$('#form-web').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const form = ev.target;
+  const aviso = form.querySelector('.aviso-fallo');
+  const hecho = form.querySelector('.hecho-web');
+  const boton = form.querySelector('button');
+  aviso.hidden = hecho.hidden = true;
+  const dueno = cuentas.find((c) => c.correo === form.elements.dueno.value);
+  if (!form.elements.direccion.value.trim() || !dueno) {
+    aviso.textContent = !dueno ? 'Elige para quién es la web.' : 'Pega la dirección de la web.';
+    aviso.hidden = false;
+    return;
+  }
+  boton.disabled = true;
+  try {
+    const web = await leerWeb(form.elements.direccion.value);
+    const nombre = form.elements.nombre.value.trim() || dueno.nombreNegocio;
+    await altaWeb(sesion, web, nombre, dueno);
+    form.reset();
+    hecho.textContent = `Hecho: ${nombre} ya es de ${dueno.correo}.`;
+    hecho.hidden = false;
+    await cargarWebs();
+  } catch (e) {
+    aviso.textContent = e instanceof ErrorCuenta ? e.message : 'No se ha podido añadir la web.';
+    aviso.hidden = false;
+  } finally {
+    boton.disabled = false;
+  }
+});

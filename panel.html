@@ -7,8 +7,8 @@
   <title>Panel de control | AutonomoPlus</title>
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
-  <link rel="stylesheet" href="estilo-6.css">
-  <script type="module" src="panel.js"></script>
+  <link rel="stylesheet" href="estilo-7.css">
+  <script type="module" src="panel.js?v=7"></script>
 </head>
 <body class="panel">
   <header class="cabecera ancho">
@@ -49,6 +49,36 @@
       </div>
       <p class="fallo aviso-fallo" id="fallo-lista" role="alert" hidden></p>
       <ul id="cuentas" class="cuentas" aria-live="polite"></ul>
+    </section>
+
+    <section id="webs" class="webs" aria-labelledby="t-webs" hidden>
+      <div class="lista-cabeza">
+        <h2 id="t-webs">Webs</h2>
+      </div>
+      <p class="nota">Cada web es de una cuenta con acceso: lo que le pidan en ella le llega a su app.</p>
+
+      <form id="form-web" class="formulario tarjeta-panel" novalidate>
+        <h3>Añadir una web</h3>
+        <div class="campo">
+          <label for="direccion">Dirección de la web publicada</label>
+          <input id="direccion" name="direccion" type="url" inputmode="url" placeholder="https://oscaralonsoo.github.io/…" required>
+        </div>
+        <div class="campo">
+          <label for="nombre-web">Nombre del negocio</label>
+          <input id="nombre-web" name="nombre" maxlength="80">
+          <p class="ayuda">Si lo dejas en blanco, se usa el que puso al pedir la demo.</p>
+        </div>
+        <div class="campo">
+          <label for="dueno-web">Para</label>
+          <select id="dueno-web" name="dueno" required></select>
+        </div>
+        <button class="boton" type="submit">Añadir la web</button>
+        <p class="fallo aviso-fallo" role="alert" hidden></p>
+        <p class="hecho-web" role="status" hidden></p>
+      </form>
+
+      <p class="fallo aviso-fallo" id="fallo-webs" role="alert" hidden></p>
+      <ul id="lista-webs" class="cuentas" aria-live="polite"></ul>
     </section>
   </main>
 </body>

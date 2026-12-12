@@ -8,6 +8,9 @@ export const config = {
   firestore: local ? 'http://127.0.0.1:8080' : 'https://firestore.googleapis.com',
   cuentas: local ? 'http://127.0.0.1:9099/identitytoolkit.googleapis.com' : 'https://identitytoolkit.googleapis.com',
   sesiones: local ? 'http://127.0.0.1:9099/securetoken.googleapis.com' : 'https://securetoken.googleapis.com',
+  // De dónde pueden ser las webs que se dan de alta en el panel. El panel
+  // ejecuta su código para leerlas, así que solo webs nuestras.
+  webs: local ? ['http://localhost:5000', 'http://localhost:5002'] : ['https://oscaralonsoo.github.io'],
   // La última versión de la app que se ha publicado.
   descarga: 'https://github.com/oscaralonsoo/autonomoplus/releases/latest/download/AutonomoPlus.apk',
 };
