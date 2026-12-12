@@ -1,0 +1,242 @@
+/* AutonomoPlus. El mismo estilo que la app: azul tranquilo, mucho blanco y
+   letra Figtree. Todas las secciones se hacen con las mismas piezas: franja azul
+   claro, tarjetas blancas, números en círculo y capturas reales de la app. */
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('fuentes/figtree.ttf') format('truetype');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  --azul: #174a7c;
+  --azul-oscuro: #123e69;
+  --azul-claro: #dce8f4;
+  --tocable: #eaf1f8;
+  --texto: #14263a;
+  --texto-suave: #435262;
+  --linea: #d3dce5;
+  --borde: #6b7c8e;
+  --verde: #17703c;
+  --rojo: #b3261e;
+  --ancho: 70rem;
+  --hueco: clamp(5rem, 10vw, 8.5rem);
+  --radio-seccion: clamp(1.75rem, 4vw, 3.5rem);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--texto);
+  font: 400 1.0625rem/1.6 'Figtree', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; line-height: 1.12; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); font-weight: 800; }
+h2 { font-size: clamp(2rem, 4vw, 2.875rem); font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--azul); text-underline-offset: 0.2em; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
+
+.ancho { width: min(100% - 2.5rem, var(--ancho)); margin-inline: auto; }
+.saltar { position: absolute; left: 1rem; top: -4rem; padding: 0.75rem 1rem; background: var(--azul); color: #fff; z-index: 10; }
+.saltar:focus { top: 1rem; }
+.nota { color: var(--texto-suave); margin-top: 0.75rem; }
+
+/* --- Cabecera --- */
+
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; }
+.marca { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; color: var(--texto); text-decoration: none; }
+.marca img { border-radius: 9px; }
+.cabecera nav { display: flex; align-items: center; gap: 0.5rem 1.5rem; flex-wrap: wrap; justify-content: flex-end; }
+.cabecera nav a:not(.boton) { color: var(--texto); font-weight: 600; text-decoration: none; }
+.cabecera nav a:not(.boton):hover { text-decoration: underline; }
+@media (max-width: 44rem) {
+  .cabecera nav a:not(.boton) { display: none; }
+}
+
+/* --- Botones --- */
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.25rem; padding: 0.75rem 1.5rem; border: 0; border-radius: 0.9rem;
+  background: var(--azul); color: #fff; font: 700 1.0625rem/1.2 'Figtree', sans-serif;
+  text-decoration: none; cursor: pointer;
+}
+.boton:hover { background: var(--azul-oscuro); }
+.boton:disabled { background: var(--linea); color: var(--texto-suave); cursor: not-allowed; }
+.boton.suave { background: var(--tocable); color: var(--azul); }
+.boton.suave:hover { background: var(--azul-claro); }
+.boton.pequeno { min-height: 2.75rem; padding: 0.5rem 1.1rem; font-size: 1rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* --- Portada --- */
+
+.portada { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+.portada-seccion { padding-block: clamp(3rem, 7vw, 6rem); }
+.para-quien { color: var(--azul); font-weight: 700; margin-bottom: 1.25rem; max-width: 30rem; }
+.portada h1 { max-width: 12ch; font-size: clamp(2.75rem, 6.4vw, 5rem); line-height: 1.02; letter-spacing: -0.035em; }
+.entrada { margin-top: 1.75rem; font-size: 1.25rem; max-width: 33rem; color: var(--texto-suave); }
+
+/* El marco del móvil, para todas las capturas. */
+.telefono {
+  margin: 0; padding: 0.55rem; border-radius: 2.4rem; background: var(--texto);
+  box-shadow: 0 40px 70px -40px rgb(20 38 58 / 0.6);
+}
+.telefono img { display: block; width: 100%; height: auto; border-radius: 1.9rem; }
+.portada-movil { position: relative; justify-self: center; width: min(100%, 19.5rem); margin: 0; animation: entra 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.portada-movil .telefono { transform: rotate(2.5deg); }
+@keyframes entra { from { opacity: 0; transform: translateY(1.5rem); } }
+@media (max-width: 52rem) {
+  .portada { grid-template-columns: 1fr; gap: 3.5rem; }
+  .portada-movil { width: min(78%, 17rem); }
+}
+
+/* --- Piezas comunes. Toda la página se monta con estas cuatro:
+   franja azul claro, tarjeta blanca, número en círculo y título de tarjeta. --- */
+
+.seccion {
+  margin: 0 clamp(0.75rem, 2vw, 1.5rem) clamp(1rem, 2.5vw, 1.5rem);
+  padding: var(--hueco) 0; border-radius: var(--radio-seccion); background: var(--tocable);
+}
+.cabeza-seccion { max-width: 40rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.cabeza-seccion::before { content: ''; display: block; width: 3rem; height: 0.3rem; border-radius: 99px; background: var(--azul); margin-bottom: 1.5rem; }
+.seccion h2 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; }
+.cabeza-seccion .nota { font-size: 1.125rem; margin-top: 1rem; }
+.cabeza-seccion .boton { margin-top: 1.75rem; }
+
+.tarjeta, .bloque, .pasos li, .funciones-lista, .demo .formulario, .hecho {
+  background: #fff; border-radius: 1.5rem; padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+.seccion h3, .funciones-lista button { font-size: 1.35rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; color: var(--texto); }
+.bloque > p, .pasos p, .funcion-detalle > p { margin-top: 0.5rem; font-size: 1.0625rem; color: var(--texto-suave); }
+.numero, .pasos li::before, .funciones-lista button::before {
+  display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: var(--azul-claro); color: var(--azul); font-size: 1rem; font-weight: 800;
+}
+
+.lista { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.lista li { position: relative; padding-left: 1.9rem; }
+.lista li::before {
+  content: ''; position: absolute; left: 0; top: 0.3rem; width: 1.15rem; height: 1.15rem; border-radius: 50%;
+  background: var(--azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 0.8rem no-repeat;
+}
+
+/* --- Todo lo que puedes hacer: la lista va en una tarjeta y, al lado, el móvil
+   con la captura de la que está abierta. En móvil la captura va dentro. --- */
+
+.funciones-cuerpo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+.funciones-lista { list-style: none; margin: 0; padding-block: 0.5rem; counter-reset: funcion; }
+.funciones-lista > li { counter-increment: funcion; }
+.funciones-lista > li + li { border-top: 1px solid var(--linea); }
+.funciones-lista button {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  display: flex; align-items: center; gap: 1rem; padding: 1.25rem 0;
+  font-size: 1.35rem; font-weight: 800; color: var(--texto);
+}
+.funciones-lista button::before { content: counter(funcion); }
+.funciones-lista button::after { content: '+'; margin-left: auto; font-size: 1.5rem; font-weight: 400; color: var(--azul); }
+.funciones-lista button:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 0.5rem; }
+.funciones-lista .activa button::before { background: var(--azul); color: #fff; }
+.funciones-lista .activa button::after { content: '–'; }
+.funcion-detalle { display: none; padding: 0 0 1.5rem 3.4rem; }
+.activa .funcion-detalle { display: block; animation: abre 0.35s ease-out; }
+.funcion-detalle > p { margin-top: 0; max-width: 34rem; }
+@keyframes abre { from { opacity: 0; transform: translateY(-0.4rem); } }
+
+.funciones-pantalla { position: sticky; top: 2rem; justify-self: center; width: min(100%, 19rem); transform: rotate(2deg); }
+.funciones-pantalla img { animation: aparece 0.4s ease-out; }
+@keyframes aparece { from { opacity: 0; transform: scale(0.97); } }
+.solo-movil { display: none; }
+@media (max-width: 52rem) {
+  .funciones-cuerpo { grid-template-columns: 1fr; }
+  .funciones-pantalla { display: none; }
+  .funcion-detalle { padding-left: 0; }
+  .solo-movil { display: block; width: min(80%, 15rem); margin: 1.5rem auto 0; }
+}
+
+/* --- Qué te llevas --- */
+
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.5rem; }
+.bloque svg { display: block; width: 2.4rem; height: 2.4rem; padding: 0.5rem; border-radius: 50%; background: var(--azul-claro); fill: none; stroke: var(--azul); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 1rem; }
+
+/* --- Pasos numerados (empezar y descargar): un orden de verdad --- */
+
+.pasos { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; }
+.pasos li { counter-increment: paso; }
+.pasos li::before { content: counter(paso); margin-bottom: 1rem; }
+
+/* --- Pedir una demo --- */
+
+.demo-dentro { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+@media (max-width: 52rem) { .demo-dentro { grid-template-columns: 1fr; gap: 0; } }
+
+.formulario { display: grid; gap: 1.1rem; }
+.campo { display: grid; gap: 0.35rem; }
+.campo label { font-weight: 700; }
+.campo input, .campo select {
+  width: 100%; min-height: 3.25rem; font: inherit; padding: 0.7rem 0.95rem; border-radius: 0.8rem;
+  border: 1.5px solid var(--borde); background: #fff; color: var(--texto);
+}
+.campo [aria-invalid='true'] { border-color: var(--rojo); border-width: 2px; }
+.ayuda { font-size: 0.95rem; color: var(--texto-suave); }
+.marcar { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 500 !important; }
+.marcar input { width: 1.4rem; height: 1.4rem; min-height: 0; margin: 0.15rem 0 0; accent-color: var(--azul); flex: none; }
+.fallo { color: var(--rojo); font-weight: 700; }
+.formulario .boton { justify-self: start; margin-top: 0.25rem; }
+.hecho { display: grid; gap: 0.75rem; justify-items: start; }
+.hecho h3 { color: var(--verde); }
+
+/* --- Pie y páginas legales --- */
+
+.pie { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 2rem 0 3rem; border-top: 1px solid var(--linea); color: var(--texto-suave); }
+.pie a { margin-left: 1.25rem; }
+.legal-pagina { max-width: 40rem; padding: 2rem 0 5rem; }
+.legal-pagina h1 { margin-bottom: 1rem; }
+.legal-pagina h2 { font-size: 1.375rem; margin: 2rem 0 0.5rem; }
+mark { background: var(--azul-claro); padding: 0 0.2em; }
+
+/* --- Panel de control --- */
+
+.panel main { padding-bottom: 5rem; }
+.quien { color: var(--texto-suave); font-size: 0.95rem; }
+.entrar { max-width: 28rem; padding-top: 2rem; }
+.entrar .formulario { margin-top: 2rem; }
+.lista-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1.5rem; }
+.lista-cabeza h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+.filtros { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 2rem 0 1rem; }
+.filtros button {
+  min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: 99px; border: 1.5px solid var(--linea);
+  background: #fff; color: var(--texto); font: 700 1rem 'Figtree', sans-serif; cursor: pointer;
+}
+.filtros button span { display: inline-block; min-width: 1.5rem; margin-left: 0.3rem; padding: 0 0.4rem; border-radius: 99px; background: var(--tocable); }
+.filtros [aria-selected='true'] { background: var(--azul); border-color: var(--azul); color: #fff; }
+.filtros [aria-selected='true'] span { background: rgb(255 255 255 / 0.2); }
+.cuentas { list-style: none; margin: 0; padding: 0; }
+.cuentas li {
+  display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: center;
+  padding: 1.25rem 0; border-top: 1px solid var(--linea);
+}
+.cuentas li:last-child { border-bottom: 1px solid var(--linea); }
+.cuentas li.vacio { display: block; color: var(--texto-suave); }
+.quien-es { display: grid; gap: 0.15rem; }
+.quien-es b { font-size: 1.125rem; }
+.quien-es small { color: var(--texto-suave); }
+.contacto a { margin-right: 1rem; }
+.botones { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
+.tuya { color: var(--texto-suave); font-weight: 600; }
+@media (max-width: 40rem) {
+  .cuentas li { grid-template-columns: 1fr; }
+  .botones { justify-content: flex-start; }
+}

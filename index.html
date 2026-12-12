@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilo-3.css">
+  <link rel="stylesheet" href="estilo-4.css">
   <script type="module" src="alta.js"></script>
   <script src="funciones.js?v=2" defer></script>
 </head>
@@ -26,7 +26,8 @@
   </header>
 
   <main>
-    <section class="portada ancho" aria-labelledby="t-portada">
+    <section class="seccion portada-seccion" aria-labelledby="t-portada">
+      <div class="ancho portada">
       <div>
         <p class="para-quien">Para autónomos de oficio: electricistas, fontaneros, peluquerías, estética, reformas…</p>
         <h1 id="t-portada">Tú trabajas. El papeleo cabe en tu móvil.</h1>
@@ -40,9 +41,10 @@
       <figure class="portada-movil" aria-label="La pantalla de Inicio de la app">
         <div class="telefono"><img src="capturas/app-inicio.jpg" alt="Inicio de la app: este mes te quedan limpios 1.424 euros y hay tres clientes esperando respuesta." width="540" height="1200"></div>
       </figure>
+      </div>
     </section>
 
-    <section class="seccion tinte funciones" id="como-funciona" aria-labelledby="t-funciones">
+    <section class="seccion funciones" id="como-funciona" aria-labelledby="t-funciones">
       <div class="ancho">
         <div class="cabeza-seccion">
           <h2 id="t-funciones">Todo lo que puedes hacer</h2>
@@ -140,26 +142,25 @@
       </div>
     </section>
 
-    <section class="seccion tinte como" aria-labelledby="t-como">
+    <section class="seccion como" aria-labelledby="t-como">
       <div class="ancho">
       <div class="cabeza-seccion">
         <h2 id="t-como">Empezar es fácil</h2>
         <p class="nota">Tres pasos y ya estás dentro.</p>
       </div>
       <ol class="pasos">
-        <li><p><b>Pide una demo</b> con tus datos y una contraseña. Te lleva un minuto.</p></li>
-        <li><p><b>Revisamos tu solicitud</b> y te damos acceso.</p></li>
-        <li><p><b>Descarga la app</b> y entra con tu correo y tu contraseña. Tu perfil ya estará hecho con lo que nos contaste.</p></li>
+        <li><h3>Pide una demo</h3><p>Con tus datos y una contraseña. Te lleva un minuto.</p></li>
+        <li><h3>Te damos acceso</h3><p>Revisamos tu solicitud y te avisamos.</p></li>
+        <li><h3>Entra en la app</h3><p>Con tu correo y tu contraseña. Tu perfil ya estará hecho.</p></li>
       </ol>
       </div>
     </section>
 
     <section class="seccion demo" id="demo" aria-labelledby="t-demo">
       <div class="ancho demo-dentro">
-        <div>
+        <div class="cabeza-seccion">
           <h2 id="t-demo">Pide una demo</h2>
-          <p class="demo-entrada">Pruébala con tu propio negocio.</p>
-          <p class="nota">Revisamos cada solicitud a mano. Cuando te demos acceso, entrarás en la app con el correo y la contraseña que pongas aquí.</p>
+          <p class="nota">Pruébala con tu propio negocio. Cuando te demos acceso, entrarás en la app con el correo y la contraseña que pongas aquí.</p>
         </div>
         <form id="form-demo" class="formulario" novalidate>
           <div class="campo">
@@ -219,23 +220,17 @@
     </section>
 
     <section class="seccion descargar" id="descargar" aria-labelledby="t-descargar">
-      <div class="ancho descargar-dentro">
-      <div>
+      <div class="ancho">
         <div class="cabeza-seccion">
           <h2 id="t-descargar">Descarga la app</h2>
           <p class="nota">De momento, solo para móviles Android.</p>
+          <a class="boton" data-descarga href="#">Descargar para Android</a>
         </div>
-        <a class="boton" data-descarga href="#">Descargar para Android</a>
-      </div>
-      <div>
-        <h3>Para instalarla</h3>
-        <ol class="instalar">
-          <li>Abre este enlace desde el móvil y toca <b>Descargar para Android</b>.</li>
-          <li>Abre el archivo descargado. Si el móvil pregunta, permite instalar apps desde el navegador.</li>
-          <li>Abre la app y entra con tu correo y tu contraseña.</li>
+        <ol class="pasos">
+          <li><h3>Ábrelo en el móvil</h3><p>Entra en esta página desde el móvil y toca <b>Descargar para Android</b>.</p></li>
+          <li><h3>Instálala</h3><p>Abre el archivo. Si el móvil pregunta, permite instalar apps desde el navegador.</p></li>
+          <li><h3>Entra</h3><p>Con tu correo y tu contraseña, cuando te hayamos dado acceso.</p></li>
         </ol>
-        <p class="nota">Podrás entrar cuando te hayamos dado acceso.</p>
-      </div>
       </div>
     </section>
   </main>
