@@ -1,6 +1,6 @@
 // El panel de control: quien administra ve las solicitudes, da o quita acceso a la app
 // y decide de quién es cada web.
-import { ErrorCuenta, altaWeb, asignarWeb, cambiarEstado, darmeAcceso, entrar, leerWeb, listarCuentas, listarWebs } from './cuenta.js?v=7';
+import { ErrorCuenta, altaWeb, asignarWeb, cambiarEnlace, cambiarEstado, darmeAcceso, entrar, leerWeb, listarCuentas, listarWebs } from './cuenta.js?v=8';
 
 const $ = (s) => document.querySelector(s);
 const GUARDADA = 'autonomoplus-panel';
@@ -197,7 +197,7 @@ function pintarWebs() {
     return crear('li', {},
       crear('div', { className: 'quien-es' },
         crear('b', {}, w.nombre),
-        w.enlace ? crear('a', { href: w.enlace, target: '_blank', rel: 'noopener' }, w.enlace.replace(/^https:\/\//, '')) : crear('span', {}, 'Sin dirección'),
+        direccion(w),
         crear('small', {}, tuya ? 'Sin asignar: ahora es tuya' : `De ${w.correoDueno}`)),
       crear('div', { className: 'botones' }, select, boton));
   });
@@ -248,3 +248,42 @@ $('#form-web').addEventListener('submit', async (ev) => {
     boton.disabled = false;
   }
 });
+
+/** La dirección de una web, con un botón para ponerla o cambiarla ahí mismo. */
+function direccion(w) {
+  const caja = crear('span', { className: 'direccion' });
+  const ver = () => {
+    const editar = crear('button', { type: 'button', className: 'enlace-boton' }, w.enlace ? 'Cambiar' : 'Poner la dirección');
+    editar.setAttribute('aria-label', `${w.enlace ? 'Cambiar' : 'Poner'} la dirección de ${w.nombre}`);
+    editar.addEventListener('click', escribirla);
+    caja.replaceChildren(
+      ...(w.enlace ? [crear('a', { href: w.enlace, target: '_blank', rel: 'noopener' }, w.enlace.replace(/^https:\/\//, '')), ' '] : [crear('span', {}, 'Sin dirección '), ]),
+      editar,
+    );
+  };
+  const escribirla = () => {
+    const campo = crear('input', { type: 'url', inputMode: 'url', value: w.enlace || 'https://', placeholder: 'https://oscaralonsoo.github.io/…' });
+    campo.setAttribute('aria-label', `Dirección de ${w.nombre}`);
+    const guardar = crear('button', { type: 'submit', className: 'boton pequeno' }, 'Guardar');
+    const cancelar = crear('button', { type: 'button', className: 'boton pequeno suave' }, 'Cancelar');
+    const fallo = crear('span', { className: 'fallo', role: 'alert' });
+    const form = crear('form', { className: 'editar-direccion', noValidate: true }, campo, guardar, cancelar, fallo);
+    cancelar.addEventListener('click', ver);
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      guardar.disabled = cancelar.disabled = true;
+      fallo.textContent = '';
+      try {
+        w.enlace = await cambiarEnlace(sesion, w.id, campo.value);
+        ver();
+      } catch (e) {
+        fallo.textContent = e instanceof ErrorCuenta ? e.message : 'No se ha podido guardar. Prueba otra vez.';
+        guardar.disabled = cancelar.disabled = false;
+      }
+    });
+    caja.replaceChildren(form);
+    campo.focus();
+  };
+  ver();
+  return caja;
+}

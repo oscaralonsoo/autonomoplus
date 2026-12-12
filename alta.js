@@ -1,6 +1,6 @@
 // La página principal: el enlace de descarga y el formulario para pedir una demo.
-import { config } from './config.js?v=7';
-import { ErrorCuenta, crearCuenta, entrar, leerSolicitud, pedirDemo } from './cuenta.js?v=7';
+import { config } from './config.js?v=8';
+import { ErrorCuenta, crearCuenta, entrar, leerSolicitud, pedirDemo } from './cuenta.js?v=8';
 
 for (const a of document.querySelectorAll('a[data-descarga]')) a.href = config.descarga;
 

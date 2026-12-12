@@ -1,6 +1,6 @@
 // Cuentas y solicitudes de demo, guardadas en Firebase.
 // Sin librerías: se habla directamente con Firebase Authentication y Firestore.
-import { config } from './config.js?v=7';
+import { config } from './config.js?v=8';
 
 const raiz = `projects/${config.proyecto}/databases/(default)/documents`;
 
@@ -262,4 +262,22 @@ export async function asignarWeb(sesion, id, dueno) {
     },
     ...r.filter((x) => x.document).map((x) => ({ delete: x.document.name })),
   ]);
+}
+
+/** Pone o cambia la dirección de una web: la app la abre en "Ver mi web". */
+export async function cambiarEnlace(sesion, id, direccion) {
+  let url;
+  try {
+    url = new URL(direccion.trim());
+  } catch {
+    throw new ErrorCuenta('Esa dirección no parece correcta. Cópiala entera, con https://');
+  }
+  if (url.protocol !== 'https:') throw new ErrorCuenta('La dirección tiene que empezar por https://');
+  if (url.href.length > 200) throw new ErrorCuenta('Esa dirección es demasiado larga.');
+  await escribir(sesion, [{
+    update: { name: `${negocioDoc(id)}/publico/web`, fields: { enlace: { stringValue: url.href } } },
+    updateMask: { fieldPaths: ['enlace'] },
+    currentDocument: { exists: true },
+  }]);
+  return url.href;
 }
