@@ -1,6 +1,6 @@
 // El panel de control: quien administra ve las solicitudes, da o quita acceso a la app
 // y decide de quién es cada web.
-import { ErrorCuenta, altaWeb, asignarWeb, cambiarEnlace, cambiarEstado, darmeAcceso, entrar, leerWeb, listarCuentas, listarWebs } from './cuenta.js?v=8';
+import { ErrorCuenta, altaWeb, asignarWeb, cambiarEnlace, cambiarEstado, darmeAcceso, entrar, leerWeb, listarCuentas, listarWebs } from './cuenta.js?v=9';
 
 const $ = (s) => document.querySelector(s);
 const GUARDADA = 'autonomoplus-panel';
@@ -45,7 +45,6 @@ async function cargar() {
   try {
     cuentas = await listarCuentas(sesion);
     sessionStorage.setItem(GUARDADA, JSON.stringify(sesion));
-    pintar();
     await cargarWebs();
   } catch (e) {
     if (e.estado === 403) {
@@ -72,7 +71,7 @@ function pintar() {
     b.querySelector('span').textContent = cuentas.filter((c) => c.estado === b.dataset.filtro).length;
   }
   const visibles = cuentas.filter((c) => c.estado === filtro);
-  const vacio = { pendiente: 'No hay solicitudes por revisar.', aprobada: 'Nadie tiene acceso todavía.', rechazada: 'No hay cuentas sin acceso.' };
+  const vacio = { pendiente: 'No hay solicitudes de demo por revisar.', aprobada: 'Nadie tiene acceso todavía.', rechazada: 'No hay cuentas sin acceso.' };
   $('#cuentas').replaceChildren(...(visibles.length ? visibles.map(fila) : [crear('li', { className: 'vacio' }, vacio[filtro])]));
 }
 
@@ -95,7 +94,8 @@ function fila(c) {
         ...(tel ? [crear('a', { href: `tel:${tel.startsWith('+') ? tel : `+34${tel}`}` }, c.telefono), ' '] : []),
         crear('a', { href: `mailto:${c.correo}` }, c.correo)),
       crear('small', {}, c.fechaSolicitud instanceof Date ? `Pidió la demo el ${fecha.format(c.fechaSolicitud)}` : '')),
-    crear('div', { className: 'botones' }, ...botones));
+    crear('div', { className: 'botones' }, ...botones),
+    ...[!tuya && lineaWeb(c)].filter(Boolean));
 }
 
 async function cambiar(c, nuevo, boton) {
@@ -106,7 +106,6 @@ async function cambiar(c, nuevo, boton) {
     await cambiarEstado(sesion, c.id, nuevo);
     c.estado = nuevo;
     pintar();
-    pintarWebs();
   } catch (e) {
     const fallo = $('#fallo-lista');
     fallo.textContent = e instanceof ErrorCuenta ? e.message : 'No se ha podido cambiar. Prueba otra vez.';
@@ -150,72 +149,64 @@ if (sesion) {
 
 // --- Webs ---
 
-const conAcceso = () => cuentas.filter((c) => c.estado === 'aprobada' && c.idUsuario);
-const nombreDe = (c) => (c.id === sesion.correo ? 'Tú (sin asignar a nadie)' : `${c.nombre}, ${c.nombreNegocio} (${c.correo})`);
-
-/** Las cuentas con acceso, para elegir de quién es una web. Una web por cuenta. */
-function opciones(select, actual = '') {
-  const tienen = new Set(webs.map((w) => w.idDueno));
-  const lista = conAcceso().sort((a, b) => (a.id === sesion.correo) - (b.id === sesion.correo) || a.nombre.localeCompare(b.nombre, 'es'));
-  select.replaceChildren(
-    crear('option', { value: '' }, 'Elige una cuenta'),
-    ...lista.map((c) => {
-      const ocupada = tienen.has(c.idUsuario) && c.idUsuario !== actual && c.id !== sesion.correo;
-      return crear('option', { value: c.correo, disabled: ocupada }, nombreDe(c) + (ocupada ? ' · ya tiene una web' : ''));
-    }),
-  );
-  const suya = lista.find((c) => c.idUsuario === actual);
-  select.value = suya ? suya.correo : '';
-  return suya;
-}
+const libres = () => webs.filter((w) => w.idDueno === sesion.uid);
+const webDe = (c) => webs.find((w) => w.idDueno === c.idUsuario);
+const yo = () => ({ idUsuario: sesion.uid, correo: sesion.correo });
+const fallarWebs = (e, texto) => {
+  const fallo = $('#fallo-lista');
+  fallo.textContent = e instanceof ErrorCuenta ? e.message : texto;
+  fallo.hidden = false;
+};
 
 async function cargarWebs() {
-  const fallo = $('#fallo-webs');
-  fallo.hidden = true;
   try {
     webs = await listarWebs(sesion);
   } catch (e) {
-    fallo.textContent = e instanceof ErrorCuenta ? e.message : 'No se han podido cargar las webs.';
-    fallo.hidden = false;
+    fallarWebs(e, 'No se han podido cargar las webs.');
   }
+  pintar();
   pintarWebs();
 }
 
-function pintarWebs() {
-  opciones($('#dueno-web'));
-  const filas = webs.map((w) => {
-    const select = crear('select', { 'aria-label': `De quién es ${w.nombre}` });
-    const suya = opciones(select, w.idDueno);
-    // Si su dueño ya no tiene acceso, se ve igualmente quién es.
-    if (!suya && w.correoDueno) select.options[0].textContent = `${w.correoDueno} (sin acceso)`;
-    const antes = select.value;
-    const boton = crear('button', { type: 'button', className: 'boton pequeno' }, 'Cambiar');
-    boton.disabled = true;
-    select.addEventListener('change', () => { boton.disabled = !select.value || select.value === antes; });
-    boton.addEventListener('click', () => pasar(w, select, boton));
-    const tuya = w.idDueno === sesion.uid;
-    return crear('li', {},
-      crear('div', { className: 'quien-es' },
-        crear('b', {}, w.nombre),
-        direccion(w),
-        crear('small', {}, tuya ? 'Sin asignar: ahora es tuya' : `De ${w.correoDueno}`)),
-      crear('div', { className: 'botones' }, select, boton));
+/** En la fila de cada autónomo: su web, o elegir una de las libres. */
+function lineaWeb(c) {
+  const w = webDe(c);
+  if (w) {
+    const quitar = crear('button', { type: 'button', className: 'enlace-boton' }, 'Quitarle la web');
+    quitar.addEventListener('click', () => pasar(w, yo(), `${c.nombre} dejará de ver ${w.nombre} en su app. ¿Quitársela?`));
+    return crear('div', { className: 'su-web' }, crear('b', {}, `Web: ${w.nombre}`), direccion(w), quitar);
+  }
+  if (c.estado !== 'aprobada') return null;
+  const disponibles = libres();
+  if (!disponibles.length) return crear('div', { className: 'su-web' }, crear('span', {}, 'Sin web. Añade una abajo para poder dársela.'));
+  const select = crear('select', { 'aria-label': `Web para ${c.nombre}` },
+    crear('option', { value: '' }, 'Sin web: elige una'),
+    ...disponibles.map((x) => crear('option', { value: x.id }, x.nombre)));
+  const dar = crear('button', { type: 'button', className: 'boton pequeno' }, 'Dársela');
+  dar.disabled = true;
+  select.addEventListener('change', () => { dar.disabled = !select.value; });
+  dar.addEventListener('click', () => {
+    const x = webs.find((y) => y.id === select.value);
+    pasar(x, c, `${x.nombre} pasará a ser de ${c.nombre}. Podrá cambiarla desde su app y le llegará lo que le pidan en ella. ¿Seguir?`);
   });
-  $('#lista-webs').replaceChildren(...(filas.length ? filas : [crear('li', { className: 'vacio' }, 'Todavía no hay webs.')]));
+  return crear('div', { className: 'su-web elegir' }, select, dar);
 }
 
-async function pasar(w, select, boton) {
-  const dueno = cuentas.find((c) => c.correo === select.value);
-  if (!dueno || !confirm(`${w.nombre} pasará a ser de ${dueno.nombre}. Lo que llegue desde la web le llegará a su app. ¿Seguir?`)) return;
-  boton.disabled = select.disabled = true;
+function pintarWebs() {
+  const filas = libres().map((w) => crear('li', {},
+    crear('div', { className: 'quien-es' }, crear('b', {}, w.nombre), direccion(w))));
+  $('#lista-webs').replaceChildren(...(filas.length ? filas : [crear('li', { className: 'vacio' }, 'Todas las webs tienen dueño.')]));
+}
+
+async function pasar(w, dueno, pregunta) {
+  if (!confirm(pregunta)) return;
   try {
     await asignarWeb(sesion, w.id, dueno);
     Object.assign(w, { idDueno: dueno.idUsuario, correoDueno: dueno.correo });
   } catch (e) {
-    const fallo = $('#fallo-webs');
-    fallo.textContent = e instanceof ErrorCuenta ? e.message : 'No se ha podido cambiar. Prueba otra vez.';
-    fallo.hidden = false;
+    fallarWebs(e, 'No se ha podido cambiar. Prueba otra vez.');
   }
+  pintar();
   pintarWebs();
 }
 
@@ -226,19 +217,18 @@ $('#form-web').addEventListener('submit', async (ev) => {
   const hecho = form.querySelector('.hecho-web');
   const boton = form.querySelector('button');
   aviso.hidden = hecho.hidden = true;
-  const dueno = cuentas.find((c) => c.correo === form.elements.dueno.value);
-  if (!form.elements.direccion.value.trim() || !dueno) {
-    aviso.textContent = !dueno ? 'Elige para quién es la web.' : 'Pega la dirección de la web.';
+  const nombre = form.elements.nombre.value.trim();
+  if (!form.elements.direccion.value.trim() || !nombre) {
+    aviso.textContent = !nombre ? 'Pon el nombre del negocio.' : 'Pega la dirección de la web.';
     aviso.hidden = false;
     return;
   }
   boton.disabled = true;
   try {
     const web = await leerWeb(form.elements.direccion.value);
-    const nombre = form.elements.nombre.value.trim() || dueno.nombreNegocio;
-    await altaWeb(sesion, web, nombre, dueno);
+    await altaWeb(sesion, web, nombre, yo());
     form.reset();
-    hecho.textContent = `Hecho: ${nombre} ya es de ${dueno.correo}.`;
+    hecho.textContent = `Hecho: ${nombre} está en la lista. Ya puedes dársela a un autónomo.`;
     hecho.hidden = false;
     await cargarWebs();
   } catch (e) {
@@ -248,7 +238,6 @@ $('#form-web').addEventListener('submit', async (ev) => {
     boton.disabled = false;
   }
 });
-
 /** La dirección de una web, con un botón para ponerla o cambiarla ahí mismo. */
 function direccion(w) {
   const caja = crear('span', { className: 'direccion' });

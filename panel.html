@@ -7,8 +7,8 @@
   <title>Panel de control | AutonomoPlus</title>
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
-  <link rel="stylesheet" href="estilo-8.css">
-  <script type="module" src="panel.js?v=8"></script>
+  <link rel="stylesheet" href="estilo-9.css">
+  <script type="module" src="panel.js?v=9"></script>
 </head>
 <body class="panel">
   <header class="cabecera ancho">
@@ -39,10 +39,10 @@
 
     <section id="lista" aria-labelledby="t-lista" hidden>
       <div class="lista-cabeza">
-        <h1 id="t-lista">Solicitudes de demo</h1>
+        <h1 id="t-lista">Autónomos</h1>
         <button type="button" class="boton suave pequeno" id="recargar">Actualizar</button>
       </div>
-      <div class="filtros" role="tablist" aria-label="Qué solicitudes ver">
+      <div class="filtros" role="tablist" aria-label="Qué autónomos ver">
         <button type="button" role="tab" data-filtro="pendiente" aria-selected="true">Por revisar <span></span></button>
         <button type="button" role="tab" data-filtro="aprobada" aria-selected="false">Con acceso <span></span></button>
         <button type="button" role="tab" data-filtro="rechazada" aria-selected="false">Sin acceso <span></span></button>
@@ -52,33 +52,25 @@
     </section>
 
     <section id="webs" class="webs" aria-labelledby="t-webs" hidden>
-      <div class="lista-cabeza">
-        <h2 id="t-webs">Webs</h2>
-      </div>
-      <p class="nota">Cada web es de una cuenta con acceso: lo que le pidan en ella le llega a su app.</p>
+      <h2 id="t-webs">Webs sin asignar</h2>
+      <p class="nota">Las que todavía no son de nadie. Para dar una a un autónomo, búscalo arriba en "Con acceso".</p>
+      <p class="fallo aviso-fallo" id="fallo-webs" role="alert" hidden></p>
+      <ul id="lista-webs" class="cuentas" aria-live="polite"></ul>
 
       <form id="form-web" class="formulario tarjeta-panel" novalidate>
-        <h3>Añadir una web</h3>
+        <h3>Añadir una web nueva</h3>
         <div class="campo">
           <label for="direccion">Dirección de la web publicada</label>
           <input id="direccion" name="direccion" type="url" inputmode="url" placeholder="https://oscaralonsoo.github.io/…" required>
         </div>
         <div class="campo">
           <label for="nombre-web">Nombre del negocio</label>
-          <input id="nombre-web" name="nombre" maxlength="80">
-          <p class="ayuda">Si lo dejas en blanco, se usa el que puso al pedir la demo.</p>
-        </div>
-        <div class="campo">
-          <label for="dueno-web">Para</label>
-          <select id="dueno-web" name="dueno" required></select>
+          <input id="nombre-web" name="nombre" maxlength="80" required>
         </div>
         <button class="boton" type="submit">Añadir la web</button>
         <p class="fallo aviso-fallo" role="alert" hidden></p>
         <p class="hecho-web" role="status" hidden></p>
       </form>
-
-      <p class="fallo aviso-fallo" id="fallo-webs" role="alert" hidden></p>
-      <ul id="lista-webs" class="cuentas" aria-live="polite"></ul>
     </section>
   </main>
 </body>
