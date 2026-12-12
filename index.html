@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilo-4.css">
+  <link rel="stylesheet" href="estilo-5.css">
   <script type="module" src="alta.js"></script>
   <script src="funciones.js?v=2" defer></script>
 </head>
@@ -19,7 +19,6 @@
     <a class="marca" href="./"><img src="icono.png" alt="" width="36" height="36">AutonomoPlus</a>
     <nav aria-label="Principal">
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="#incluye">Qué incluye</a>
       <a href="#descargar">Descargar la app</a>
       <a class="boton pequeno" href="#demo">Pedir una demo</a>
     </nav>
@@ -111,56 +110,18 @@
       </div>
     </section>
 
-    <section class="seccion incluye" id="incluye" aria-labelledby="t-incluye">
-      <div class="ancho">
-        <div class="cabeza-seccion">
-          <h2 id="t-incluye">Qué te llevas</h2>
-          <p class="nota">Una web y una app que van juntas.</p>
-        </div>
-        <div class="dos">
-          <article class="bloque">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01"/></svg>
-            <h3>Una web con tu nombre</h3>
-            <p>Hecha para tu oficio. Tus clientes te piden cita o presupuesto desde ella.</p>
-            <ul class="lista">
-              <li>Cambias tú los textos, los precios y las fotos desde la app</li>
-              <li>Sabes cuánta gente la visita cada mes</li>
-              <li>Funciona bien en el móvil de tus clientes</li>
-            </ul>
-          </article>
-          <article class="bloque">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg>
-            <h3>Una app que hace lo pesado</h3>
-            <p>Letra grande, pocos botones y ni una palabra rara.</p>
-            <ul class="lista">
-              <li>Facturas con una foto: lee el importe y el IVA</li>
-              <li>Presupuestos que envías por WhatsApp</li>
-              <li>Lo que te queda limpio cada mes</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion como" aria-labelledby="t-como">
-      <div class="ancho">
-      <div class="cabeza-seccion">
-        <h2 id="t-como">Empezar es fácil</h2>
-        <p class="nota">Tres pasos y ya estás dentro.</p>
-      </div>
-      <ol class="pasos">
-        <li><h3>Pide una demo</h3><p>Con tus datos y una contraseña. Te lleva un minuto.</p></li>
-        <li><h3>Te damos acceso</h3><p>Revisamos tu solicitud y te avisamos.</p></li>
-        <li><h3>Entra en la app</h3><p>Con tu correo y tu contraseña. Tu perfil ya estará hecho.</p></li>
-      </ol>
-      </div>
-    </section>
-
     <section class="seccion demo" id="demo" aria-labelledby="t-demo">
       <div class="ancho demo-dentro">
-        <div class="cabeza-seccion">
-          <h2 id="t-demo">Pide una demo</h2>
-          <p class="nota">Pruébala con tu propio negocio. Cuando te demos acceso, entrarás en la app con el correo y la contraseña que pongas aquí.</p>
+        <div>
+          <div class="cabeza-seccion">
+            <h2 id="t-demo">Pide una demo</h2>
+            <p class="nota">Pruébala con tu propio negocio. Empezar son tres pasos.</p>
+          </div>
+          <ol class="pasos">
+            <li><h3>Rellena el formulario</h3><p>Con tus datos y una contraseña. Te lleva un minuto.</p></li>
+            <li><h3>Te damos acceso</h3><p>Revisamos tu solicitud y te avisamos.</p></li>
+            <li id="descargar"><h3>Descarga la app</h3><p>Desde el móvil (de momento, solo Android) y entra con tu correo y tu contraseña.</p><a class="boton" data-descarga href="#">Descargar para Android</a></li>
+          </ol>
         </div>
         <form id="form-demo" class="formulario" novalidate>
           <div class="campo">
@@ -219,20 +180,6 @@
       </div>
     </section>
 
-    <section class="seccion descargar" id="descargar" aria-labelledby="t-descargar">
-      <div class="ancho">
-        <div class="cabeza-seccion">
-          <h2 id="t-descargar">Descarga la app</h2>
-          <p class="nota">De momento, solo para móviles Android.</p>
-          <a class="boton" data-descarga href="#">Descargar para Android</a>
-        </div>
-        <ol class="pasos">
-          <li><h3>Ábrelo en el móvil</h3><p>Entra en esta página desde el móvil y toca <b>Descargar para Android</b>.</p></li>
-          <li><h3>Instálala</h3><p>Abre el archivo. Si el móvil pregunta, permite instalar apps desde el navegador.</p></li>
-          <li><h3>Entra</h3><p>Con tu correo y tu contraseña, cuando te hayamos dado acceso.</p></li>
-        </ol>
-      </div>
-    </section>
   </main>
 
   <footer class="pie ancho">
