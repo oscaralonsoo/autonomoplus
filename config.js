@@ -13,4 +13,14 @@ export const config = {
   webs: local ? ['http://localhost:5000', 'http://localhost:5002'] : ['https://oscaralonsoo.github.io'],
   // La última versión de la app que se ha publicado.
   descarga: 'https://github.com/oscaralonsoo/autonomoplus/releases/latest/download/AutonomoPlus.apk',
+  web: 'https://oscaralonsoo.github.io/autonomoplus/',
+  // EmailJS (emailjs.com): "Email Services", "Email Templates" y "Account".
+  // No son secretos: EmailJS está pensado para usarse desde la web.
+  // En este ordenador no se envía nada, para no mandar correos de prueba.
+  correos: local ? {} : {
+    servicio: '',
+    clavePublica: '',
+    solicitud: '',
+    acceso: '',
+  },
 };

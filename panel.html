@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
   <link rel="stylesheet" href="estilo-13.css">
-  <script type="module" src="panel.js?v=9"></script>
+  <script type="module" src="panel.js?v=10"></script>
 </head>
 <body class="panel">
   <header class="cabecera ancho">
@@ -47,6 +47,7 @@
         <button type="button" role="tab" data-filtro="aprobada" aria-selected="false">Con acceso <span></span></button>
         <button type="button" role="tab" data-filtro="rechazada" aria-selected="false">Sin acceso <span></span></button>
       </div>
+      <p class="hecho-web" id="nota-correo" role="status" hidden></p>
       <p class="fallo aviso-fallo" id="fallo-lista" role="alert" hidden></p>
       <ul id="cuentas" class="cuentas" aria-live="polite"></ul>
     </section>

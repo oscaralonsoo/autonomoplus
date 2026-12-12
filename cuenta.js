@@ -1,6 +1,6 @@
 // Cuentas y solicitudes de demo, guardadas en Firebase.
 // Sin librerías: se habla directamente con Firebase Authentication y Firestore.
-import { config } from './config.js?v=9';
+import { config } from './config.js?v=10';
 
 const raiz = `projects/${config.proyecto}/databases/(default)/documents`;
 

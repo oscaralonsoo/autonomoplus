@@ -1,6 +1,7 @@
 // El panel de control: quien administra ve las solicitudes, da o quita acceso a la app
 // y decide de quién es cada web.
-import { ErrorCuenta, altaWeb, asignarWeb, cambiarEnlace, cambiarEstado, darmeAcceso, entrar, leerWeb, listarCuentas, listarWebs } from './cuenta.js?v=9';
+import { ErrorCuenta, altaWeb, asignarWeb, cambiarEnlace, cambiarEstado, darmeAcceso, entrar, leerWeb, listarCuentas, listarWebs } from './cuenta.js?v=10';
+import { correoAcceso } from './correo.js?v=10';
 
 const $ = (s) => document.querySelector(s);
 const GUARDADA = 'autonomoplus-panel';
@@ -104,14 +105,30 @@ async function cambiar(c, nuevo, boton) {
   for (const b of boton.parentElement.querySelectorAll('button')) b.disabled = true;
   try {
     await cambiarEstado(sesion, c.id, nuevo);
+    const antes = c.estado;
     c.estado = nuevo;
     pintar();
+    if (nuevo === 'aprobada' && antes !== 'aprobada') avisarPorCorreo(c);
   } catch (e) {
     const fallo = $('#fallo-lista');
     fallo.textContent = e instanceof ErrorCuenta ? e.message : 'No se ha podido cambiar. Prueba otra vez.';
     fallo.hidden = false;
     for (const b of boton.parentElement.querySelectorAll('button')) b.disabled = false;
   }
+}
+
+/** Le manda el correo de "ya tienes acceso" y dice en el panel si ha salido. */
+async function avisarPorCorreo(c) {
+  const nota = $('#nota-correo');
+  try {
+    const enviado = await correoAcceso(c);
+    nota.textContent = enviado ? `Le hemos enviado un correo a ${c.correo} para avisarle.` : '';
+    nota.classList.remove('fallo');
+  } catch {
+    nota.textContent = `No se ha podido enviar el correo a ${c.correo}. Avísale tú.`;
+    nota.classList.add('fallo');
+  }
+  nota.hidden = !nota.textContent;
 }
 
 $('#form-entrar').addEventListener('submit', async (ev) => {

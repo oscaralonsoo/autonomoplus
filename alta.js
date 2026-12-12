@@ -1,6 +1,7 @@
 // La página principal: el enlace de descarga y el formulario para pedir una demo.
-import { config } from './config.js?v=9';
-import { ErrorCuenta, crearCuenta, entrar, leerSolicitud, pedirDemo } from './cuenta.js?v=9';
+import { config } from './config.js?v=10';
+import { ErrorCuenta, crearCuenta, entrar, leerSolicitud, pedirDemo } from './cuenta.js?v=10';
+import { correoSolicitud } from './correo.js?v=10';
 
 for (const a of document.querySelectorAll('a[data-descarga]')) a.href = config.descarga;
 
@@ -78,6 +79,9 @@ form?.addEventListener('submit', async (ev) => {
         oficio: leer('oficio'),
         telefono: leer('telefono').replace(/[^\d+]/g, '').replace(/(\d{3})(\d{3})(\d{3})$/, ' $1 $2 $3').trim(),
       });
+      // Si el correo falla, la solicitud ya está guardada: no se avisa de error.
+      correoSolicitud({ nombre: leer('nombre'), correo: leer('correo').toLowerCase(), negocio: leer('negocio') })
+        .catch((e) => console.warn('No se ha enviado el correo de solicitud', e));
     }
     form.hidden = true;
     const hecho = document.querySelector('#hecho');
