@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AutonomoPlus: tu web y tus cuentas, sin saber de informática</title>
-  <meta name="description" content="Para autónomos. Te hacemos una web a tu medida y te damos una app sencilla para tus facturas, tus clientes y tus citas. Pide una demo.">
+  <title>AutonomoPlus: tu web y tus cuentas en el móvil, para autónomos</title>
+  <meta name="description" content="Para autónomos: una web con tu nombre y una app muy fácil donde te llegan los clientes, guardas las facturas con una foto y ves lo que te queda cada mes. Pide una demo.">
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="estilo.css">
   <script type="module" src="alta.js"></script>
+  <script src="funciones.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#demo">Ir a pedir una demo</a>
@@ -17,6 +18,7 @@
   <header class="cabecera ancho">
     <a class="marca" href="./"><img src="icono.png" alt="" width="36" height="36">AutonomoPlus</a>
     <nav aria-label="Principal">
+      <a href="#como-funciona">Cómo funciona</a>
       <a href="#incluye">Qué incluye</a>
       <a href="#descargar">Descargar la app</a>
       <a class="boton pequeno" href="#demo">Pedir una demo</a>
@@ -26,60 +28,144 @@
   <main>
     <section class="portada ancho" aria-labelledby="t-portada">
       <div>
-        <h1 id="t-portada">Tu web y tus cuentas, sin saber de informática.</h1>
-        <p class="entrada">Para autónomos. Te hacemos una web a tu medida y te damos una app muy sencilla para tus facturas, tus clientes y tus citas. Tú solo trabajas.</p>
+        <p class="para-quien">Para autónomos de oficio: electricistas, fontaneros, peluquerías, estética, reformas…</p>
+        <h1 id="t-portada">Tú trabajas. El papeleo cabe en tu móvil.</h1>
+        <p class="entrada">Te hacemos una web con tu nombre y te damos una app muy fácil de usar. Ahí te llegan los clientes, guardas las facturas con una foto y ves cuánto te queda de verdad cada mes.</p>
         <div class="acciones">
           <a class="boton" href="#demo">Pedir una demo</a>
-          <a class="boton suave" href="#descargar">Descargar la app</a>
+          <a class="boton suave" href="#como-funciona">Ver cómo funciona</a>
         </div>
       </div>
 
-      <!-- Cómo se ve la app: la pantalla de Inicio, dibujada. -->
-      <div class="movil" aria-hidden="true">
-        <div class="pantalla">
-          <p class="hola">Hola, Marta</p>
-          <div class="tarjeta">
-            <small>Te queda limpio este mes</small>
-            <b>1.424 €</b>
-            <span class="barra"><i style="--a:38%"></i><i style="--a:17%"></i><i style="--a:45%"></i></span>
-            <span class="leyenda"><em>Gastos</em><em>Impuestos</em><em>Para ti</em></span>
-          </div>
-          <div class="aviso-app"><b>Lucía pide cita</b><span>Viernes, 10:30</span></div>
-          <div class="aviso-app"><b>Javier pide presupuesto</b><span>Cambiar un enchufe</span></div>
-          <div class="pestanas"><i class="si"></i><i></i><i></i><i></i></div>
+      <figure class="portada-movil" aria-label="La pantalla de Inicio de la app">
+        <div class="telefono"><img src="capturas/app-inicio.jpg" alt="Inicio de la app: este mes te quedan limpios 1.424 euros y hay tres clientes esperando respuesta." width="540" height="1200"></div>
+        <div class="globo" aria-hidden="true">
+          <span class="globo-icono"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg></span>
+          <span><b>Elena pide presupuesto</b>Cambiar el cuadro eléctrico</span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="funciones" id="como-funciona" aria-labelledby="t-funciones">
+      <div class="ancho">
+        <div class="cabeza-seccion">
+          <h2 id="t-funciones">Todo lo que puedes hacer</h2>
+          <p class="nota">Toca cada una para verla. Son capturas de verdad de la app y de una web de cliente, con datos de ejemplo.</p>
+        </div>
+        <div class="funciones-cuerpo">
+        <ol class="funciones-lista">
+          <li class="activa">
+            <button type="button" id="f-web" aria-controls="p-web" aria-expanded="true" data-captura="c-web">Tu web, lista para recibir clientes</button>
+            <div class="funcion-detalle" id="p-web" role="region" aria-labelledby="f-web">
+              <p>Te la hacemos nosotros, con tu nombre, tus servicios y tus precios. Tus clientes la abren en el móvil y te piden cita o presupuesto sin tener que llamarte.</p>
+              <ul class="lista">
+                <li>Pensada para tu oficio: citas, presupuestos o pedidos</li>
+                <li>Cambias tú los textos, los precios y las fotos desde la app</li>
+                <li>Se ve bien en cualquier móvil</li>
+              </ul>
+              <div class="telefono solo-movil"><img src="capturas/web-cliente.jpg" alt="La web de una peluquería: lista de servicios con su precio y un botón para reservar hora." width="540" height="1169" loading="lazy"></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" id="f-clientes" aria-controls="p-clientes" aria-expanded="false" data-captura="c-clientes">Los clientes te llegan al móvil</button>
+            <div class="funcion-detalle" id="p-clientes" role="region" aria-labelledby="f-clientes">
+              <p>Cuando alguien te pide algo en la web, te salta un aviso. En "Mi web" ves quién es, qué necesita y cuánta gente ha visitado tu web este mes.</p>
+              <ul class="lista">
+                <li>Aviso al momento, aunque tengas la app cerrada</li>
+                <li>Cada petición con su nombre, su teléfono y lo que pide</li>
+                <li>Visitas del mes, para saber si tu web funciona</li>
+              </ul>
+              <div class="telefono solo-movil"><img src="capturas/app-mi-web.jpg" alt="Pantalla Mi web: 184 visitas este mes, 6 clientes por atender y un presupuesto de Elena Martín de 623 euros." width="540" height="1200" loading="lazy"></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" id="f-presupuestos" aria-controls="p-presupuestos" aria-expanded="false" data-captura="c-presupuestos">Contestas y haces presupuestos</button>
+            <div class="funcion-detalle" id="p-presupuestos" role="region" aria-labelledby="f-presupuestos">
+              <p>Desde la misma petición llamas al cliente o le escribes por WhatsApp. Si le cuadra, preparas el presupuesto con sus datos ya puestos y se lo mandas.</p>
+              <ul class="lista">
+                <li>Llamar o WhatsApp con un toque</li>
+                <li>Presupuesto con el IVA calculado</li>
+                <li>Cuando te paga, lo marcas como cobrado y queda apuntado</li>
+              </ul>
+              <div class="telefono solo-movil"><img src="capturas/app-peticion.jpg" alt="Petición de Elena Martín: precio con IVA 623,15 euros, con botones para llamar, escribir por WhatsApp y preparar el presupuesto." width="540" height="1200" loading="lazy"></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" id="f-facturas" aria-controls="p-facturas" aria-expanded="false" data-captura="c-facturas">Facturas con una foto</button>
+            <div class="funcion-detalle" id="p-facturas" role="region" aria-labelledby="f-facturas">
+              <p>Le haces una foto a la factura del proveedor y la app lee el importe y el IVA por ti. Tú solo compruebas que esté bien. Se acabó guardar papeles en la guantera.</p>
+              <ul class="lista">
+                <li>Lee el importe y el IVA de la foto</li>
+                <li>Gastos e ingresos ordenados por mes</li>
+                <li>Envías las facturas a tu gestoría desde el móvil</li>
+              </ul>
+              <div class="telefono solo-movil"><img src="capturas/app-facturas.jpg" alt="Pantalla de facturas: la lista de gastos e ingresos del mes, con un botón para fotografiar una factura." width="540" height="1200" loading="lazy"></div>
+            </div>
+          </li>
+          <li>
+            <button type="button" id="f-cuentas" aria-controls="p-cuentas" aria-expanded="false" data-captura="c-cuentas">Sabes lo que te queda de verdad</button>
+            <div class="funcion-detalle" id="p-cuentas" role="region" aria-labelledby="f-cuentas">
+              <p>Nada más abrir la app ves lo que te queda limpio este mes, ya descontados los gastos y lo que tendrás que pagar de impuestos. Y debajo, lo que tienes pendiente.</p>
+              <ul class="lista">
+                <li>Lo que te queda limpio, de un vistazo</li>
+                <li>Lo apartado para el IVA y el IRPF</li>
+                <li>Lista de cosas por hacer: clientes esperando, cobros…</li>
+              </ul>
+              <div class="telefono solo-movil"><img src="capturas/app-inicio.jpg" alt="Pantalla de Inicio: este mes te quedan limpios 1.424 euros y hay tres clientes esperando respuesta." width="540" height="1200" loading="lazy"></div>
+            </div>
+          </li>
+        </ol>
+        <div class="telefono funciones-pantalla" aria-live="polite">
+          <img id="c-web" src="capturas/web-cliente.jpg" alt="La web de una peluquería: lista de servicios con su precio y un botón para reservar hora." width="540" height="1169" loading="lazy">
+          <img id="c-clientes" src="capturas/app-mi-web.jpg" alt="Pantalla Mi web: 184 visitas este mes, 6 clientes por atender y un presupuesto de Elena Martín de 623 euros." width="540" height="1200" hidden loading="lazy">
+          <img id="c-presupuestos" src="capturas/app-peticion.jpg" alt="Petición de Elena Martín: precio con IVA 623,15 euros, con botones para llamar, escribir por WhatsApp y preparar el presupuesto." width="540" height="1200" hidden loading="lazy">
+          <img id="c-facturas" src="capturas/app-facturas.jpg" alt="Pantalla de facturas: la lista de gastos e ingresos del mes, con un botón para fotografiar una factura." width="540" height="1200" hidden loading="lazy">
+          <img id="c-cuentas" src="capturas/app-inicio.jpg" alt="Pantalla de Inicio: este mes te quedan limpios 1.424 euros y hay tres clientes esperando respuesta." width="540" height="1200" hidden loading="lazy">
+        </div>
         </div>
       </div>
     </section>
 
     <section class="incluye" id="incluye" aria-labelledby="t-incluye">
       <div class="ancho">
-        <h2 id="t-incluye">Qué incluye</h2>
-        <ul class="tres">
-          <li>
+        <div class="cabeza-seccion">
+          <h2 id="t-incluye">Qué te llevas</h2>
+          <p class="nota">Dos piezas que van juntas: lo que te piden en la web, te llega a la app.</p>
+        </div>
+        <div class="dos">
+          <article class="bloque">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01"/></svg>
-            <h3>Tu propia web</h3>
-            <p>Hecha para tu oficio. Tus clientes te piden cita o presupuesto desde ella y te llega a la app.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
-            <h3>Facturas con una foto</h3>
-            <p>Haces una foto al tique y la app lee el importe y el IVA. Tú solo miras que esté bien.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-            <h3>Sabes lo que te queda</h3>
-            <p>Cada mes ves lo que has cobrado, lo que has gastado y lo que apartar para impuestos.</p>
-          </li>
-        </ul>
+            <h3>Una web con tu nombre</h3>
+            <p>Hecha para tu oficio, con tus servicios y tus precios. Según lo que hagas, tus clientes reservan hora o te piden presupuesto desde ella.</p>
+            <ul class="lista">
+              <li>Cambias tú los textos, los precios y las fotos desde la app</li>
+              <li>Sabes cuánta gente la visita cada mes</li>
+              <li>Funciona bien en el móvil de tus clientes</li>
+            </ul>
+          </article>
+          <article class="bloque">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg>
+            <h3>Una app que hace lo pesado</h3>
+            <p>Para quien no quiere pelearse con el ordenador: letra grande, pocos botones y ni una palabra rara.</p>
+            <ul class="lista">
+              <li>Facturas con una foto: lee el importe y el IVA</li>
+              <li>Presupuestos que envías por WhatsApp</li>
+              <li>Lo que te queda limpio cada mes</li>
+              <li>Tus facturas a la gestoría en un momento</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="como ancho" aria-labelledby="t-como">
-      <h2 id="t-como">Cómo empezar</h2>
+      <div class="cabeza-seccion">
+        <h2 id="t-como">Empezar es fácil</h2>
+      </div>
       <ol class="pasos">
-        <li><p><b>Pide una demo</b> con tus datos y una contraseña. Tarda un minuto.</p></li>
+        <li><p><b>Pide una demo</b> con tus datos y una contraseña. Te lleva un minuto.</p></li>
         <li><p><b>Revisamos tu solicitud</b> y te damos acceso.</p></li>
-        <li><p><b>Descarga la app</b> y entra con el correo y la contraseña que elegiste.</p></li>
+        <li><p><b>Descarga la app</b> y entra con tu correo y tu contraseña. Tu perfil ya estará hecho con lo que nos contaste.</p></li>
       </ol>
     </section>
 
@@ -87,6 +173,7 @@
       <div class="ancho demo-dentro">
         <div>
           <h2 id="t-demo">Pide una demo</h2>
+          <p class="demo-entrada">Pruébala con tu propio negocio.</p>
           <p class="nota">Revisamos cada solicitud a mano. Cuando te demos acceso, entrarás en la app con el correo y la contraseña que pongas aquí.</p>
         </div>
         <form id="form-demo" class="formulario" novalidate>
