@@ -72,7 +72,7 @@ function pintar() {
 }
 
 function fila(c) {
-  const tuya = c.uid === sesion.uid;
+  const tuya = c.id === sesion.correo;
   const botones = tuya
     ? [crear('span', { className: 'tuya' }, 'Es tu cuenta')]
     : acciones[c.estado].map(([texto, nuevo, clase]) => {
@@ -85,11 +85,11 @@ function fila(c) {
   return crear('li', {},
     crear('div', { className: 'quien-es' },
       crear('b', {}, c.nombre),
-      crear('span', {}, `${c.negocio}, ${oficios[c.oficio] ?? c.oficio}`),
+      crear('span', {}, `${c.nombreNegocio}, ${oficios[c.oficio] ?? c.oficio}`),
       crear('span', { className: 'contacto' },
         ...(tel ? [crear('a', { href: `tel:${tel.startsWith('+') ? tel : `+34${tel}`}` }, c.telefono), ' '] : []),
         crear('a', { href: `mailto:${c.correo}` }, c.correo)),
-      crear('small', {}, c.creado instanceof Date ? `Pidió la demo el ${fecha.format(c.creado)}` : '')),
+      crear('small', {}, c.fechaSolicitud instanceof Date ? `Pidió la demo el ${fecha.format(c.fechaSolicitud)}` : '')),
     crear('div', { className: 'botones' }, ...botones));
 }
 
@@ -98,7 +98,7 @@ async function cambiar(c, nuevo, boton) {
     && !confirm(`${c.nombre} ya no podrá entrar en la app. ¿Quitarle el acceso?`)) return;
   for (const b of boton.parentElement.querySelectorAll('button')) b.disabled = true;
   try {
-    await cambiarEstado(sesion, c.uid, nuevo);
+    await cambiarEstado(sesion, c.id, nuevo);
     c.estado = nuevo;
     pintar();
   } catch (e) {

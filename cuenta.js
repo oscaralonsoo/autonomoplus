@@ -101,7 +101,9 @@ const deValor = (v) => {
   return Object.values(v)[0];
 };
 const deCampos = (campos = {}) => Object.fromEntries(Object.entries(campos).map(([k, v]) => [k, deValor(v)]));
-const deDocumento = (d) => ({ uid: d.name.split('/').at(-1), ...deCampos(d.fields) });
+// Cada cuenta se guarda con su correo como nombre, para encontrarla a simple vista.
+const deDocumento = (d) => ({ id: decodeURIComponent(d.name.split('/').at(-1)), ...deCampos(d.fields) });
+const ficha = (correo) => `${raiz}/cuentas/${correo}`;
 
 async function escribir(sesion, writes) {
   await pedir(`${config.firestore}/v1/${raiz}:commit?key=${config.clave}`, { cuerpo: { writes }, token: await pase(sesion) });
@@ -110,7 +112,7 @@ async function escribir(sesion, writes) {
 /** La solicitud de demo de esta cuenta, o undefined si aún no hay. */
 export async function leerSolicitud(sesion) {
   try {
-    const d = await pedir(`${config.firestore}/v1/${raiz}/cuentas/${sesion.uid}?key=${config.clave}`, {
+    const d = await pedir(`${config.firestore}/v1/${raiz}/cuentas/${encodeURIComponent(sesion.correo)}?key=${config.clave}`, {
       metodo: 'GET', token: await pase(sesion),
     });
     return deDocumento(d);
@@ -122,10 +124,14 @@ export async function leerSolicitud(sesion) {
 
 /** Siempre empieza pendiente: solo el administrador puede dar acceso. */
 export async function pedirDemo(sesion, { nombre, negocio, oficio, telefono }) {
-  const campos = { nombre, negocio, oficio, telefono, correo: sesion.correo, estado: 'pendiente' };
-  await escribir(sesion, [{
-    update: { name: `${raiz}/cuentas/${sesion.uid}`, fields: Object.fromEntries(Object.entries(campos).map(([k, v]) => [k, aValor(v)])) },
-    updateTransforms: [{ fieldPath: 'creado', setToServerValue: 'REQUEST_TIME' }],
+  await guardarCuenta(sesion, { nombre, nombreNegocio: negocio, oficio, telefono, estado: 'pendiente' });
+}
+
+function guardarCuenta(sesion, datos) {
+  const campos = { ...datos, correo: sesion.correo, idUsuario: sesion.uid };
+  return escribir(sesion, [{
+    update: { name: ficha(sesion.correo), fields: Object.fromEntries(Object.entries(campos).map(([k, v]) => [k, aValor(v)])) },
+    updateTransforms: [{ fieldPath: 'fechaSolicitud', setToServerValue: 'REQUEST_TIME' }],
     currentDocument: { exists: false },
   }]);
 }
@@ -135,16 +141,16 @@ export async function pedirDemo(sesion, { nombre, negocio, oficio, telefono }) {
 export async function listarCuentas(sesion) {
   const r = await pedir(`${config.firestore}/v1/${raiz}:runQuery?key=${config.clave}`, {
     token: await pase(sesion),
-    cuerpo: { structuredQuery: { from: [{ collectionId: 'cuentas' }], orderBy: [{ field: { fieldPath: 'creado' }, direction: 'DESCENDING' }], limit: 500 } },
+    cuerpo: { structuredQuery: { from: [{ collectionId: 'cuentas' }], orderBy: [{ field: { fieldPath: 'fechaSolicitud' }, direction: 'DESCENDING' }], limit: 500 } },
   });
   return r.filter((x) => x.document).map((x) => deDocumento(x.document));
 }
 
-export async function cambiarEstado(sesion, uid, estado) {
+export async function cambiarEstado(sesion, correo, estado) {
   await escribir(sesion, [{
-    update: { name: `${raiz}/cuentas/${uid}`, fields: { estado: aValor(estado) } },
+    update: { name: ficha(correo), fields: { estado: aValor(estado) } },
     updateMask: { fieldPaths: ['estado'] },
-    updateTransforms: [{ fieldPath: 'revisado', setToServerValue: 'REQUEST_TIME' }],
+    updateTransforms: [{ fieldPath: 'fechaRevision', setToServerValue: 'REQUEST_TIME' }],
     currentDocument: { exists: true },
   }]);
 }
@@ -152,14 +158,7 @@ export async function cambiarEstado(sesion, uid, estado) {
 /** El administrador también usa la app: su propia cuenta, con acceso. */
 export async function darmeAcceso(sesion) {
   try {
-    await escribir(sesion, [{
-      update: {
-        name: `${raiz}/cuentas/${sesion.uid}`,
-        fields: { nombre: aValor('Administración'), negocio: aValor('AutonomoPlus'), oficio: aValor('otro'), telefono: aValor(''), correo: aValor(sesion.correo), estado: aValor('aprobada') },
-      },
-      updateTransforms: [{ fieldPath: 'creado', setToServerValue: 'REQUEST_TIME' }],
-      currentDocument: { exists: false },
-    }]);
+    await guardarCuenta(sesion, { nombre: 'Administración', nombreNegocio: 'AutonomoPlus', oficio: 'otro', telefono: '', estado: 'aprobada' });
   } catch (e) {
     // 409: ya la tenía.
     if (e.estado !== 409) throw e;
