@@ -16,6 +16,10 @@ const mensajes = {
   EMAIL_NOT_FOUND: 'El correo o la contraseña no son correctos.',
   USER_DISABLED: 'Esta cuenta está desactivada.',
   TOO_MANY_ATTEMPTS_TRY_LATER: 'Demasiados intentos. Espera unos minutos.',
+  ADMIN_ONLY_OPERATION: 'Ahora mismo no se pueden crear cuentas nuevas. Inténtalo más tarde.',
+  OPERATION_NOT_ALLOWED: 'Ahora mismo no se pueden crear cuentas nuevas. Inténtalo más tarde.',
+  PASSWORD_DOES_NOT_MEET_REQUIREMENTS: 'La contraseña no es lo bastante segura. Prueba con una más larga, con letras y números.',
+  PERMISSION_DENIED: 'No se ha podido guardar la solicitud. Prueba otra vez.',
 };
 
 async function pedir(url, { cuerpo, token, metodo = 'POST', formulario = false } = {}) {
@@ -35,8 +39,11 @@ async function pedir(url, { cuerpo, token, metodo = 'POST', formulario = false }
   }
   const datos = await r.json().catch(() => ({}));
   if (r.ok) return datos;
-  const codigo = String(datos.error?.message ?? datos[0]?.error?.message ?? '').split(' ')[0].split(':')[0];
-  const e = new ErrorCuenta(mensajes[codigo] ?? 'No se ha podido hacer. Prueba otra vez.');
+  const error = datos.error ?? datos[0]?.error ?? {};
+  const codigo = error.status === 'PERMISSION_DENIED' ? 'PERMISSION_DENIED' : String(error.message ?? '').split(' ')[0].split(':')[0];
+  // Para poder averiguar qué ha pasado si alguien nos lo cuenta.
+  console.warn('Firebase respondió', r.status, error.message ?? datos);
+  const e = new ErrorCuenta(mensajes[codigo] ?? `No se ha podido hacer. Prueba otra vez. (Código: ${codigo || r.status})`);
   e.codigo = codigo;
   e.estado = r.status;
   throw e;
