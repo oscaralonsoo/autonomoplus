@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilo.css?v=2">
+  <link rel="stylesheet" href="estilo.css?v=3">
   <script type="module" src="alta.js"></script>
   <script src="funciones.js?v=2" defer></script>
 </head>
@@ -39,41 +39,25 @@
 
       <figure class="portada-movil" aria-label="La pantalla de Inicio de la app">
         <div class="telefono"><img src="capturas/app-inicio.jpg" alt="Inicio de la app: este mes te quedan limpios 1.424 euros y hay tres clientes esperando respuesta." width="540" height="1200"></div>
-        <div class="globo" aria-hidden="true">
-          <span class="globo-icono"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg></span>
-          <span><b>Elena pide presupuesto</b>Cambiar el cuadro eléctrico</span>
-        </div>
       </figure>
     </section>
 
-    <section class="funciones" id="como-funciona" aria-labelledby="t-funciones">
+    <section class="seccion tinte funciones" id="como-funciona" aria-labelledby="t-funciones">
       <div class="ancho">
         <div class="cabeza-seccion">
           <h2 id="t-funciones">Todo lo que puedes hacer</h2>
-          <p class="nota">Toca cada una para verla. Son capturas de verdad de la app y de una web de cliente, con datos de ejemplo.</p>
+          <p class="nota">Toca cada una para ver su pantalla.</p>
         </div>
         <div class="funciones-cuerpo">
         <ol class="funciones-lista">
           <li class="activa">
-            <button type="button" id="f-web" aria-controls="p-web" aria-expanded="true" data-captura="c-web">Tu web, lista para recibir clientes</button>
-            <div class="funcion-detalle" id="p-web" role="region" aria-labelledby="f-web">
-              <p>Te la hacemos nosotros, con tu nombre, tus servicios y tus precios. Tus clientes la abren en el móvil y te piden cita o presupuesto sin tener que llamarte.</p>
+            <button type="button" id="f-clientes" aria-controls="p-clientes" aria-expanded="true" data-captura="c-clientes">Tu web y tus clientes</button>
+            <div class="funcion-detalle" id="p-clientes" role="region" aria-labelledby="f-clientes">
+              <p>Te hacemos una web con tus servicios y tus precios. Lo que te piden en ella te llega al móvil al momento.</p>
               <ul class="lista">
                 <li>Pensada para tu oficio: citas, presupuestos o pedidos</li>
-                <li>Cambias tú los textos, los precios y las fotos desde la app</li>
-                <li>Se ve bien en cualquier móvil</li>
-              </ul>
-              <div class="telefono solo-movil"><img src="capturas/web-cliente.jpg" alt="La web de una peluquería: lista de servicios con su precio y un botón para reservar hora." width="540" height="1169" loading="lazy"></div>
-            </div>
-          </li>
-          <li>
-            <button type="button" id="f-clientes" aria-controls="p-clientes" aria-expanded="false" data-captura="c-clientes">Los clientes te llegan al móvil</button>
-            <div class="funcion-detalle" id="p-clientes" role="region" aria-labelledby="f-clientes">
-              <p>Cuando alguien te pide algo en la web, te salta un aviso. En "Mi web" ves quién es, qué necesita y cuánta gente ha visitado tu web este mes.</p>
-              <ul class="lista">
-                <li>Aviso al momento, aunque tengas la app cerrada</li>
-                <li>Cada petición con su nombre, su teléfono y lo que pide</li>
-                <li>Visitas del mes, para saber si tu web funciona</li>
+                <li>Cambias tú los textos, los precios y las fotos</li>
+                <li>Ves cuánta gente ha visitado tu web este mes</li>
               </ul>
               <div class="telefono solo-movil"><img src="capturas/app-mi-web.jpg" alt="Pantalla Mi web: 184 visitas este mes, 6 clientes por atender y un presupuesto de Elena Martín de 623 euros." width="540" height="1200" loading="lazy"></div>
             </div>
@@ -81,7 +65,7 @@
           <li>
             <button type="button" id="f-presupuestos" aria-controls="p-presupuestos" aria-expanded="false" data-captura="c-presupuestos">Contestas y haces presupuestos</button>
             <div class="funcion-detalle" id="p-presupuestos" role="region" aria-labelledby="f-presupuestos">
-              <p>Desde la misma petición llamas al cliente o le escribes por WhatsApp. Si le cuadra, preparas el presupuesto con sus datos ya puestos y se lo mandas.</p>
+              <p>Llamas o escribes por WhatsApp al cliente, y le mandas el presupuesto con sus datos ya puestos.</p>
               <ul class="lista">
                 <li>Llamar o WhatsApp con un toque</li>
                 <li>Presupuesto con el IVA calculado</li>
@@ -93,7 +77,7 @@
           <li>
             <button type="button" id="f-facturas" aria-controls="p-facturas" aria-expanded="false" data-captura="c-facturas">Facturas con una foto</button>
             <div class="funcion-detalle" id="p-facturas" role="region" aria-labelledby="f-facturas">
-              <p>Le haces una foto a la factura del proveedor y la app lee el importe y el IVA por ti. Tú solo compruebas que esté bien. Se acabó guardar papeles en la guantera.</p>
+              <p>Le haces una foto y la app lee el importe y el IVA. Se acabó guardar papeles en la guantera.</p>
               <ul class="lista">
                 <li>Lee el importe y el IVA de la foto</li>
                 <li>Gastos e ingresos ordenados por mes</li>
@@ -105,7 +89,7 @@
           <li>
             <button type="button" id="f-cuentas" aria-controls="p-cuentas" aria-expanded="false" data-captura="c-cuentas">Sabes lo que te queda de verdad</button>
             <div class="funcion-detalle" id="p-cuentas" role="region" aria-labelledby="f-cuentas">
-              <p>Nada más abrir la app ves lo que te queda limpio este mes, ya descontados los gastos y lo que tendrás que pagar de impuestos. Y debajo, lo que tienes pendiente.</p>
+              <p>Al abrir la app ves lo que te queda limpio este mes, ya descontados gastos e impuestos.</p>
               <ul class="lista">
                 <li>Lo que te queda limpio, de un vistazo</li>
                 <li>Lo apartado para el IVA y el IRPF</li>
@@ -116,8 +100,7 @@
           </li>
         </ol>
         <div class="telefono funciones-pantalla" aria-live="polite">
-          <img id="c-web" src="capturas/web-cliente.jpg" alt="La web de una peluquería: lista de servicios con su precio y un botón para reservar hora." width="540" height="1169" loading="lazy">
-          <img id="c-clientes" src="capturas/app-mi-web.jpg" alt="Pantalla Mi web: 184 visitas este mes, 6 clientes por atender y un presupuesto de Elena Martín de 623 euros." width="540" height="1200" hidden loading="lazy">
+          <img id="c-clientes" src="capturas/app-mi-web.jpg" alt="Pantalla Mi web: 184 visitas este mes, 6 clientes por atender y un presupuesto de Elena Martín de 623 euros." width="540" height="1200" loading="lazy">
           <img id="c-presupuestos" src="capturas/app-peticion.jpg" alt="Petición de Elena Martín: precio con IVA 623,15 euros, con botones para llamar, escribir por WhatsApp y preparar el presupuesto." width="540" height="1200" hidden loading="lazy">
           <img id="c-facturas" src="capturas/app-facturas.jpg" alt="Pantalla de facturas: la lista de gastos e ingresos del mes, con un botón para fotografiar una factura." width="540" height="1200" hidden loading="lazy">
           <img id="c-cuentas" src="capturas/app-inicio.jpg" alt="Pantalla de Inicio: este mes te quedan limpios 1.424 euros y hay tres clientes esperando respuesta." width="540" height="1200" hidden loading="lazy">
@@ -126,17 +109,17 @@
       </div>
     </section>
 
-    <section class="incluye" id="incluye" aria-labelledby="t-incluye">
+    <section class="seccion incluye" id="incluye" aria-labelledby="t-incluye">
       <div class="ancho">
         <div class="cabeza-seccion">
           <h2 id="t-incluye">Qué te llevas</h2>
-          <p class="nota">Dos piezas que van juntas: lo que te piden en la web, te llega a la app.</p>
+          <p class="nota">Una web y una app que van juntas.</p>
         </div>
         <div class="dos">
           <article class="bloque">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01"/></svg>
             <h3>Una web con tu nombre</h3>
-            <p>Hecha para tu oficio, con tus servicios y tus precios. Según lo que hagas, tus clientes reservan hora o te piden presupuesto desde ella.</p>
+            <p>Hecha para tu oficio. Tus clientes te piden cita o presupuesto desde ella.</p>
             <ul class="lista">
               <li>Cambias tú los textos, los precios y las fotos desde la app</li>
               <li>Sabes cuánta gente la visita cada mes</li>
@@ -146,30 +129,32 @@
           <article class="bloque">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg>
             <h3>Una app que hace lo pesado</h3>
-            <p>Para quien no quiere pelearse con el ordenador: letra grande, pocos botones y ni una palabra rara.</p>
+            <p>Letra grande, pocos botones y ni una palabra rara.</p>
             <ul class="lista">
               <li>Facturas con una foto: lee el importe y el IVA</li>
               <li>Presupuestos que envías por WhatsApp</li>
               <li>Lo que te queda limpio cada mes</li>
-              <li>Tus facturas a la gestoría en un momento</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="como ancho" aria-labelledby="t-como">
+    <section class="seccion tinte como" aria-labelledby="t-como">
+      <div class="ancho">
       <div class="cabeza-seccion">
         <h2 id="t-como">Empezar es fácil</h2>
+        <p class="nota">Tres pasos y ya estás dentro.</p>
       </div>
       <ol class="pasos">
         <li><p><b>Pide una demo</b> con tus datos y una contraseña. Te lleva un minuto.</p></li>
         <li><p><b>Revisamos tu solicitud</b> y te damos acceso.</p></li>
         <li><p><b>Descarga la app</b> y entra con tu correo y tu contraseña. Tu perfil ya estará hecho con lo que nos contaste.</p></li>
       </ol>
+      </div>
     </section>
 
-    <section class="demo" id="demo" aria-labelledby="t-demo">
+    <section class="seccion demo" id="demo" aria-labelledby="t-demo">
       <div class="ancho demo-dentro">
         <div>
           <h2 id="t-demo">Pide una demo</h2>
@@ -233,10 +218,13 @@
       </div>
     </section>
 
-    <section class="descargar ancho" id="descargar" aria-labelledby="t-descargar">
+    <section class="seccion descargar" id="descargar" aria-labelledby="t-descargar">
+      <div class="ancho descargar-dentro">
       <div>
-        <h2 id="t-descargar">Descarga la app</h2>
-        <p class="nota">De momento, solo para móviles Android.</p>
+        <div class="cabeza-seccion">
+          <h2 id="t-descargar">Descarga la app</h2>
+          <p class="nota">De momento, solo para móviles Android.</p>
+        </div>
         <a class="boton" data-descarga href="#">Descargar para Android</a>
       </div>
       <div>
@@ -247,6 +235,7 @@
           <li>Abre la app y entra con tu correo y tu contraseña.</li>
         </ol>
         <p class="nota">Podrás entrar cuando te hayamos dado acceso.</p>
+      </div>
       </div>
     </section>
   </main>
