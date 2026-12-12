@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilo-5.css">
+  <link rel="stylesheet" href="estilo-6.css">
   <script type="module" src="alta.js"></script>
   <script src="funciones.js?v=2" defer></script>
 </head>
@@ -115,12 +115,12 @@
         <div>
           <div class="cabeza-seccion">
             <h2 id="t-demo">Pide una demo</h2>
-            <p class="nota">Pruébala con tu propio negocio. Empezar son tres pasos.</p>
+            <p class="nota">Pruébala con tu propio negocio.</p>
           </div>
           <ol class="pasos">
             <li><h3>Rellena el formulario</h3><p>Con tus datos y una contraseña. Te lleva un minuto.</p></li>
             <li><h3>Te damos acceso</h3><p>Revisamos tu solicitud y te avisamos.</p></li>
-            <li id="descargar"><h3>Descarga la app</h3><p>Desde el móvil (de momento, solo Android) y entra con tu correo y tu contraseña.</p><a class="boton" data-descarga href="#">Descargar para Android</a></li>
+            <li><h3>Entra en la app</h3><p>Descárgala y entra con tu correo y tu contraseña.</p></li>
           </ol>
         </div>
         <form id="form-demo" class="formulario" novalidate>
@@ -166,7 +166,7 @@
             <p class="fallo" hidden></p>
           </div>
           <div class="campo">
-            <label class="marcar"><input type="checkbox" name="acepto" required> He leído la <a href="privacidad.html">política de privacidad</a>.</label>
+            <label class="marcar"><input type="checkbox" name="acepto" required><span>He leído la <a href="privacidad.html">política de privacidad</a>.</span></label>
             <p class="fallo" hidden></p>
           </div>
           <button class="boton" type="submit">Pedir la demo</button>
@@ -180,6 +180,15 @@
       </div>
     </section>
 
+    <section class="seccion descargar" id="descargar" aria-labelledby="t-descargar">
+      <div class="ancho">
+        <div class="cabeza-seccion">
+          <h2 id="t-descargar">Descarga la app</h2>
+          <p class="nota">Ábrela desde el móvil. De momento, solo para Android. Si el móvil pregunta, permite instalar apps desde el navegador.</p>
+          <a class="boton" data-descarga href="#">Descargar para Android</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="pie ancho">
