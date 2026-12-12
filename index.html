@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#174a7c">
   <link rel="icon" href="icono.png" type="image/png">
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilo-10.css">
+  <link rel="stylesheet" href="estilo-11.css">
   <script type="module" src="alta.js?v=9"></script>
   <script src="funciones.js?v=2" defer></script>
 </head>
@@ -31,7 +31,7 @@
         <p class="entrada">Te hacemos una web con tu nombre y te damos una app muy fácil de usar. Ahí te llegan los clientes, guardas las facturas con una foto y ves cuánto te queda de verdad cada mes.</p>
         <div class="acciones">
           <a class="boton" href="#demo">Pedir una demo</a>
-          <a class="boton suave" href="#como-funciona">Ver cómo funciona</a>
+          <a class="boton suave" href="#descargar">Descargar la app</a>
         </div>
       </div>
 
@@ -171,10 +171,22 @@
     </section>
 
     <section class="descargar" id="descargar" aria-labelledby="t-descargar">
-      <div class="ancho">
-        <h2 id="t-descargar">Descarga la app</h2>
-        <p class="nota">Ábrela desde el móvil. De momento, solo para Android. Si el móvil pregunta, permite instalar apps desde el navegador.</p>
-        <a class="boton" data-descarga href="#">Descargar para Android</a>
+      <div class="ancho descargar-dentro">
+        <div>
+          <img class="icono-app" src="icono.png" alt="" width="96" height="96">
+          <h2 id="t-descargar">Descarga la app</h2>
+          <p class="entrada">Tus clientes, tus facturas y tus cuentas, siempre en el bolsillo.</p>
+          <a class="boton grande" data-descarga href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Descargar para Android
+          </a>
+          <p class="ayuda">De momento, solo para Android.</p>
+        </div>
+        <ol class="instalar">
+          <li><b>Pulsa el botón desde tu móvil</b>Se descarga la app.</li>
+          <li><b>Ábrela</b>Si el móvil pregunta, permite instalar apps desde el navegador.</li>
+          <li><b>Entra con tu cuenta</b>Con el correo y la contraseña que pusiste al pedir la demo.</li>
+        </ol>
       </div>
     </section>
   </main>
